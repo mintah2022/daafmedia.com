@@ -1,5 +1,5 @@
 #!/bin/bash
-# One-time server setup for Daaf Online Radio FM: updates Ubuntu, opens the firewall, installs AzuraCast (stable).
+# One-time server setup for Daff Online Radio FM: updates Ubuntu, opens the firewall, installs AzuraCast (stable).
 set -e
 export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a
 apt-get update && apt-get -y upgrade && apt-get -y install curl git ufw

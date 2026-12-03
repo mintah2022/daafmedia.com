@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refreshes content/news.json and content/releases.json for daafmedia.com.
+"""Refreshes content/news.json and content/releases.json for daffmedia.com.
 
 News: headlines from the RSS feeds listed in content/sources.json (title, short
 excerpt and a link back to the publisher; articles are never copied).
