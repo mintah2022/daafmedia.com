@@ -80,3 +80,19 @@ footer { background: var(--maroon-deep); color: var(--on-maroon-muted); font-siz
   .brand { font-size: 19px; }
   .story h2 { font-size: 24px; }
 }
+
+/* Automatic feeds */
+.updated { margin: 0 0 20px; font-size: 14px; color: var(--muted); }
+.updated:empty { display: none; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.src { font-size: 13px; font-weight: 600; color: var(--muted); }
+.story h2 { font-size: 24px; }
+.story h2 a { color: var(--ink); text-decoration: none; font-weight: 800; }
+.story h2 a:hover { color: var(--maroon); text-decoration: underline; }
+.story .summary { font-size: 16px; color: var(--muted); }
+.story .more { font-size: 14px; }
+a.cover { text-decoration: none; }
+.cover { aspect-ratio: 16 / 9; }
+.links { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+.rel .links a { margin-top: 0; font-size: 14px; overflow-wrap: anywhere; }
+.credit { margin: 28px 0 0; font-size: 14px; color: var(--muted); max-width: 60ch; }

@@ -1,0 +1,42 @@
+[
+ {
+  "name": "Ghana Music",
+  "url": "https://www.ghanamusic.com/feed/"
+ },
+ {
+  "name": "MyJoyOnline",
+  "url": "https://www.myjoyonline.com/entertainment/feed/"
+ },
+ {
+  "name": "Ameyaw Debrah",
+  "url": "https://ameyawdebrah.com/feed/"
+ },
+ {
+  "name": "Adomonline",
+  "url": "https://www.adomonline.com/category/entertainment/feed/"
+ },
+ {
+  "name": "Citi Newsroom",
+  "url": "https://citinewsroom.com/category/showbiz/feed/"
+ },
+ {
+  "name": "GhanaWeb",
+  "url": "https://www.ghanaweb.com/GhanaHomePage/entertainment/rss.xml"
+ },
+ {
+  "name": "Pulse Ghana",
+  "url": "https://www.pulse.com.gh/entertainment/rss"
+ },
+ {
+  "name": "Yen.com.gh",
+  "url": "https://yen.com.gh/rss/all.rss"
+ },
+ {
+  "name": "GhanaNdwom",
+  "url": "https://ghanandwom.net/feed/"
+ },
+ {
+  "name": "Music In Africa",
+  "url": "https://www.musicinafrica.net/rss.xml"
+ }
+]

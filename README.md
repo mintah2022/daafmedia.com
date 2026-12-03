@@ -10,6 +10,12 @@ The page stays in preview mode, with sample songs, until the stream addresses ar
 
 ## News and releases
 
-- `news.html` and `releases.html` are filled from `content/news.json` and `content/releases.json`.
-- A news item has `date` (YYYY-MM-DD), `title`, `summary`, `body` (a list of paragraphs), and optional `image`, `imageAlt`, `sourceName`, `sourceUrl`.
-- A release has `date`, `artist`, `title`, and optional `type` (Single, Album, EP), `link`, `cover`.
+Both pages fill themselves. `scripts/update_content.py` runs every 2 hours (see `.github/workflows/update-content.yml`) and rewrites `content/news.json` and `content/releases.json`.
+
+- `content/sources.json`: the news sites to read (name and RSS feed address).
+- `content/artists.json`: the artists to follow (name and YouTube handle, without the @).
+- `content/own-stories.json`: stories written by Daaf Media itself, shown alongside the headlines.
+- `content/status.json`: which feeds and channels worked on the last run. Check here when something is missing.
+- `content/channels.json`: saved YouTube channel ids. Delete an entry to make the script look a handle up again.
+
+News items are a headline, a short excerpt and a link to the publisher; full articles are never copied.
