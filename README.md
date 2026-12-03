@@ -1,6 +1,6 @@
 # daafmedia.com
 
-Listener website for Daaf Media, an online radio station streaming from Ghana.
+Listener website for Daaf Online Radio FM, an online radio station streaming from Ghana.
 
 - `index.html` is the whole site. Station settings (name, stream addresses, schedule) are in the `STATION` block near the bottom of the file.
 - `assets/` holds the logo, icons and photo.
@@ -14,7 +14,7 @@ Both pages fill themselves. `scripts/update_content.py` runs every 2 hours (see 
 
 - `content/sources.json`: the news sites to read (name and RSS feed address).
 - `content/artists.json`: the artists to follow (name and YouTube handle, without the @).
-- `content/own-stories.json`: stories written by Daaf Media itself, shown alongside the headlines.
+- `content/own-stories.json`: stories written by Daaf Online Radio FM itself, shown alongside the headlines.
 - `content/status.json`: which feeds and channels worked on the last run. Check here when something is missing.
 - `content/channels.json`: saved YouTube channel ids. Delete an entry to make the script look a handle up again.
 
