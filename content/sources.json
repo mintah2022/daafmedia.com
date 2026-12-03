@@ -1,15 +1,13 @@
 [
  {
-  "name": "Ghana Music",
-  "url": "https://www.ghanamusic.com/feed/"
+  "name": "Yen.com.gh",
+  "url": "https://yen.com.gh/rss/all.rss",
+  "filter": true
  },
  {
   "name": "MyJoyOnline",
-  "url": "https://www.myjoyonline.com/entertainment/feed/"
- },
- {
-  "name": "Ameyaw Debrah",
-  "url": "https://ameyawdebrah.com/feed/"
+  "url": "https://www.myjoyonline.com/feed/",
+  "filter": true
  },
  {
   "name": "Adomonline",
@@ -24,19 +22,63 @@
   "url": "https://www.ghanaweb.com/GhanaHomePage/entertainment/rss.xml"
  },
  {
-  "name": "Pulse Ghana",
-  "url": "https://www.pulse.com.gh/entertainment/rss"
+  "name": "3News",
+  "url": "https://3news.com/showbiz/feed/"
  },
  {
-  "name": "Yen.com.gh",
-  "url": "https://yen.com.gh/rss/all.rss"
+  "name": "News Ghana",
+  "url": "https://newsghana.com.gh/category/entertainment/feed/"
  },
  {
-  "name": "GhanaNdwom",
-  "url": "https://ghanandwom.net/feed/"
+  "name": "GhPage",
+  "url": "https://www.ghpage.com/feed/"
  },
  {
-  "name": "Music In Africa",
-  "url": "https://www.musicinafrica.net/rss.xml"
+  "name": "GhBase",
+  "url": "https://www.ghbase.com/feed/"
+ },
+ {
+  "name": "ZionFelix",
+  "url": "https://www.zionfelix.net/feed/"
+ },
+ {
+  "name": "Ghana Celebrities",
+  "url": "https://www.ghanacelebrities.com/feed/"
+ },
+ {
+  "name": "GhGossip",
+  "url": "https://www.ghgossip.com/feed/"
+ },
+ {
+  "name": "Ghana Music",
+  "url": "https://www.ghanamusic.com/feed/"
+ },
+ {
+  "name": "Ameyaw Debrah",
+  "url": "https://ameyawdebrah.com/feed/"
+ },
+ {
+  "name": "Modern Ghana",
+  "url": "https://www.modernghana.com/rss/entertainment.xml"
+ },
+ {
+  "name": "Graphic Showbiz",
+  "url": "https://www.graphic.com.gh/showbiz.feed?type=rss"
+ },
+ {
+  "name": "Peace FM Online",
+  "url": "https://www.peacefmonline.com/pages/showbiz/rss.xml"
+ },
+ {
+  "name": "Kuulpeeps",
+  "url": "https://kuulpeeps.com/feed/"
+ },
+ {
+  "name": "Ghana News Agency",
+  "url": "https://gna.org.gh/category/entertainment/feed/"
+ },
+ {
+  "name": "The Ghana Report",
+  "url": "https://www.theghanareport.com/category/entertainment/feed/"
  }
 ]

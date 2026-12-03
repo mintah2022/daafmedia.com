@@ -8,10 +8,13 @@ Runs on a schedule from .github/workflows/update-content.yml. Standard library o
 """
 import datetime as dt
 import email.utils
+import gzip
 import html
 import json
 import pathlib
 import re
+import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -53,7 +56,10 @@ def fetch(url, timeout=25):
         "Cookie": "CONSENT=YES+1; SOCS=CAI",
     })
     with urllib.request.urlopen(req, timeout=timeout) as res:
-        return res.read()
+        data = res.read()
+    if data[:2] == b"\x1f\x8b":
+        data = gzip.decompress(data)
+    return data.lstrip(b"\xef\xbb\xbf \r\n\t")
 
 
 def local(tag):
@@ -97,27 +103,57 @@ def iso(d):
     return d.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def parse_news(xml_bytes, source_name):
-    root = ET.fromstring(xml_bytes)
-    out = []
+ENTERTAINMENT = re.compile(
+    r"entertain|music|showbiz|celebrit|movie|film|gossip|arts|lifestyle|album|song|concert|artiste|musician", re.I)
+
+
+def strip_cdata(text):
+    return re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", text or "", flags=re.S)
+
+
+def raw_items(xml_bytes):
+    """Yields dicts for each feed item. Falls back to pattern matching when the feed is not valid XML."""
+    try:
+        root = ET.fromstring(xml_bytes)
+    except ET.ParseError:
+        text = xml_bytes.decode("utf-8", "replace")
+        for block in re.findall(r"<item[\s>].*?</item>", text, flags=re.S | re.I):
+            def grab(tag):
+                m = re.search(r"<%s(?:\s[^>]*)?>(.*?)</%s>" % (tag, tag), block, flags=re.S | re.I)
+                return strip_cdata(m.group(1)).strip() if m else ""
+            yield {"title": grab("title"), "link": grab("link"), "date": grab("pubDate") or grab("dc:date"),
+                   "desc": grab("description"),
+                   "cats": [strip_cdata(c).strip() for c in re.findall(r"<category(?:\s[^>]*)?>(.*?)</category>", block, flags=re.S | re.I)]}
+        return
     for node in root.iter():
-        kind = local(node.tag)
-        if kind not in ("item", "entry"):
+        if local(node.tag) not in ("item", "entry"):
             continue
-        title = clean(child_text(node, "title"))
         link = child_text(node, "link")
         if not link:
             for c in node:
                 if local(c.tag) == "link" and c.get("href"):
                     link = c.get("href")
                     break
-        when = parse_date(child_text(node, "pubDate") or child_text(node, "published")
-                          or child_text(node, "updated") or child_text(node, "date"))
-        if not title or not re.match(r"https?://", link or "") or not when:
+        yield {"title": child_text(node, "title"), "link": link,
+               "date": (child_text(node, "pubDate") or child_text(node, "published")
+                        or child_text(node, "updated") or child_text(node, "date")),
+               "desc": child_text(node, "description") or child_text(node, "summary"),
+               "cats": [(c.text or c.get("term") or "").strip() for c in node if local(c.tag) == "category"]}
+
+
+def parse_news(xml_bytes, source_name, only_entertainment=False):
+    out = []
+    for raw in raw_items(xml_bytes):
+        title = clean(raw["title"])
+        link = (raw["link"] or "").strip()
+        when = parse_date(raw["date"])
+        if not title or not re.match(r"https?://", link) or not when:
             continue
         if when > NOW + dt.timedelta(hours=2) or when < NOW - dt.timedelta(days=NEWS_MAX_AGE_DAYS):
             continue
-        summary = clean(child_text(node, "description") or child_text(node, "summary"), 150)
+        if only_entertainment and not (ENTERTAINMENT.search(link) or any(ENTERTAINMENT.search(c) for c in raw["cats"])):
+            continue
+        summary = clean(raw["desc"], 150)
         if summary.lower().startswith(title.lower()[:40]):
             summary = ""
         out.append({"date": iso(when), "title": title, "summary": summary,
@@ -134,7 +170,7 @@ def update_news(status):
     for src in sources:
         entry = {"name": src["name"], "url": src["url"], "ok": False, "count": 0}
         try:
-            found = parse_news(fetch(src["url"]), src["name"])
+            found = parse_news(fetch(src["url"]), src["name"], bool(src.get("filter")))
             entry.update(ok=True, count=len(found))
             for it in found:
                 key = re.sub(r"\W+", "", it["title"].lower())[:60]
@@ -150,15 +186,25 @@ def update_news(status):
         save("news.json", {"updated": iso(NOW), "items": items[:NEWS_MAX_ITEMS]})
 
 
-def resolve_channel(handle):
-    page = fetch("https://www.youtube.com/@" + handle.lstrip("@")).decode("utf-8", "replace")
-    m = (re.search(r'"externalId":"(UC[\w-]{22})"', page)
-         or re.search(r'channel_id=(UC[\w-]{22})', page)
-         or re.search(r'youtube\.com/channel/(UC[\w-]{22})', page))
+def resolve_channel(name, handle):
+    """Finds an artist's channel: by handle when one is given and exists, otherwise by a YouTube channel search."""
+    if handle:
+        try:
+            page = fetch("https://www.youtube.com/@" + handle).decode("utf-8", "replace")
+            m = (re.search(r'"externalId":"(UC[\w-]{22})"', page)
+                 or re.search(r'channel_id=(UC[\w-]{22})', page)
+                 or re.search(r'youtube\.com/channel/(UC[\w-]{22})', page))
+            if m:
+                t = re.search(r'<meta property="og:title" content="([^"]*)"', page)
+                return {"id": m.group(1), "title": html.unescape(t.group(1)) if t else "", "via": "handle"}
+        except urllib.error.HTTPError:
+            pass
+    query = urllib.parse.quote_plus(name + " Ghana musician")
+    page = fetch("https://www.youtube.com/results?search_query=" + query + "&sp=EgIQAg%253D%253D").decode("utf-8", "replace")
+    m = re.search(r'"channelRenderer":\{"channelId":"(UC[\w-]{22})","title":\{"simpleText":"((?:[^"\\]|\\.)*)"', page)
     if not m:
-        raise ValueError("channel id not found")
-    t = re.search(r'<meta property="og:title" content="([^"]*)"', page)
-    return {"id": m.group(1), "title": html.unescape(t.group(1)) if t else ""}
+        raise ValueError("channel not found by handle or search")
+    return {"id": m.group(1), "title": json.loads('"' + m.group(2) + '"'), "via": "search"}
 
 
 def release_type(title):
@@ -210,13 +256,17 @@ def update_releases(status):
     cache = load("channels.json", {})
     items, seen, any_ok = [], set(), False
     for art in artists:
-        handle = art["handle"].lstrip("@")
+        handle = (art.get("handle") or "").lstrip("@")
+        key = art["name"]
         entry = {"name": art["name"], "handle": handle, "ok": False, "count": 0}
         try:
-            if handle not in cache:
-                cache[handle] = resolve_channel(handle)
-            ch = cache[handle]
+            if art.get("channelId"):
+                cache[key] = {"id": art["channelId"], "title": art["name"], "via": "fixed"}
+            elif key not in cache:
+                cache[key] = resolve_channel(art["name"], handle)
+            ch = cache[key]
             entry["channelTitle"] = ch.get("title", "")
+            entry["via"] = ch.get("via", "")
             found = parse_channel_feed(
                 fetch("https://www.youtube.com/feeds/videos.xml?channel_id=" + ch["id"]), art["name"], ch["id"])
             entry.update(ok=True, count=len(found))
