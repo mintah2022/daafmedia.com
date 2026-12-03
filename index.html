@@ -528,10 +528,10 @@ const STATION = {
   name: "Daff Online Radio FM",
   tagline: "The rhythm of your life",
   streams: {
-    standard: "",   // e.g. https://stream.daffmedia.com/listen/daff_online_radio_fm/radio.mp3
-    saver: ""       // e.g. https://stream.daffmedia.com/listen/daff_online_radio_fm/mobile.aac
+    standard: "https://stream.daffmedia.com/listen/daff_online_radio_fm/radio.mp3",   // e.g. https://stream.daffmedia.com/listen/daff_online_radio_fm/radio.mp3
+    saver: "https://stream.daffmedia.com/listen/daff_online_radio_fm/mobile.aac"       // e.g. https://stream.daffmedia.com/listen/daff_online_radio_fm/mobile.aac
   },
-  nowPlayingUrl: "", // e.g. https://stream.daffmedia.com/api/nowplaying/daff_online_radio_fm
+  nowPlayingUrl: "https://stream.daffmedia.com/api/nowplaying/daff_online_radio_fm", // e.g. https://stream.daffmedia.com/api/nowplaying/daff_online_radio_fm
   whatsapp: "",      // e.g. +233201234567 (leave empty to hide)
   email: "",         // e.g. studio@daffmedia.com (leave empty to hide)
   scheduleIsSample: true,  // set to false once the schedule below is your real one
@@ -675,6 +675,7 @@ function renderSchedule() {
 
 /* ---------- Clock and on-air state ---------- */
 let liveStreamer = "";
+let offAir = false;
 function tick() {
   const n = accraNow();
   $("clock").textContent = n.text;
@@ -728,6 +729,7 @@ async function refreshNowPlaying() {
     const res = await fetch(STATION.nowPlayingUrl, { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const np = await res.json();
+    offAir = false;
     const song = (np.now_playing && np.now_playing.song) || {};
     liveStreamer = np.live && np.live.is_live ? (np.live.streamer_name || "Live show") : "";
     $("nowLabel").textContent = liveStreamer ? "Live now" : "Now playing";
@@ -736,7 +738,13 @@ async function refreshNowPlaying() {
     setHistory((np.song_history || []).map(h => [h.song.title || h.song.text, h.song.artist || ""]));
     tick();
   } catch (e) {
-    /* Keep the last known song on screen; try again on the next round. */
+    /* The station answers "not found" while nothing is playing. Say so, and try again on the next round. */
+    if (!offAir && !wantPlaying) {
+      offAir = true;
+      $("nowLabel").textContent = "Off air";
+      setNowPlaying("Back on air soon", STATION.name, "");
+      $("listeners").textContent = "Listeners: 0";
+    }
   }
 }
 
@@ -777,7 +785,8 @@ function start() {
     audio.addEventListener("error", () => {
       if (!wantPlaying) return;
       wantPlaying = false;
-      setState("idle", "The stream did not start", quality === "saver"
+      if (offAir) setState("idle", "The station is off air right now", "Please check back soon.");
+      else setState("idle", "The stream did not start", quality === "saver"
         ? "Check your internet connection, then press play again."
         : "Check your connection, or switch to Data saver and press play.");
     });
