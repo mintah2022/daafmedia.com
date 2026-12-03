@@ -1,0 +1,82 @@
+:root {
+  color-scheme: light;
+  --maroon: #790627;
+  --maroon-deep: #56041b;
+  --gold: #fab10c;
+  --paper: #fffaf0;
+  --white: #ffffff;
+  --ink: #24060f;
+  --line: rgba(36, 6, 15, 0.16);
+  --muted: rgba(36, 6, 15, 0.66);
+  --on-maroon-muted: rgba(255, 250, 240, 0.74);
+  --display: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--maroon); outline-offset: 3px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
+.mast { background: var(--white); border-bottom: 4px solid var(--gold); }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-block: 12px; }
+.brand-lock { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand-lock img { height: 46px; width: auto; display: block; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: 0.01em; text-transform: uppercase; color: var(--maroon); }
+.nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav a {
+  color: var(--maroon);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.nav a:hover { background: rgba(121, 6, 39, 0.08); }
+.nav a[aria-current="page"] { background: var(--maroon); color: var(--paper); }
+.brand-lock { text-decoration: none; }
+.listen {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold); color: var(--ink); text-decoration: none;
+  font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 999px;
+}
+.listen:hover { background: #ffd66e; }
+.listen svg { width: 14px; height: 14px; fill: currentColor; }
+.page-head { background: var(--maroon); color: var(--paper); }
+.page-head .wrap { padding-block: 40px 44px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(36px, 6vw, 64px); line-height: 1; letter-spacing: -0.03em; margin: 0 0 10px; text-wrap: balance; }
+.page-head p { margin: 0; color: var(--on-maroon-muted); font-size: 18px; max-width: 36em; }
+.content { padding-block: 40px 64px; }
+.empty { border: 1.5px dashed var(--line); border-radius: 12px; padding: 28px; color: var(--muted); max-width: 44em; }
+.empty strong { display: block; color: var(--ink); font-size: 18px; margin-bottom: 4px; }
+
+/* News */
+.stories { display: grid; gap: 20px; max-width: 760px; }
+.story { background: var(--white); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.story img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.story-in { padding: 20px 22px 22px; }
+.story time, .rel time { font-size: 13px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--maroon); font-variant-numeric: tabular-nums; }
+.story h2 { font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1.12; letter-spacing: -0.02em; margin: 6px 0 8px; text-wrap: balance; }
+.story p { margin: 0 0 12px; max-width: 62ch; }
+.story p:last-child { margin-bottom: 0; }
+.story .summary { font-size: 18px; }
+.story .source { font-size: 14px; color: var(--muted); }
+.story a { color: var(--maroon); font-weight: 600; }
+
+/* Releases */
+.rels { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.rel { background: var(--white); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.cover { aspect-ratio: 1; background: var(--maroon); display: grid; place-items: center; overflow: hidden; }
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover span { font-family: var(--display); font-weight: 800; font-size: 64px; color: var(--gold); }
+.rel-in { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.rel h2 { font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1.15; margin: 4px 0 0; overflow-wrap: anywhere; }
+.rel .artist { color: var(--muted); overflow-wrap: anywhere; }
+.rel .kind { align-self: flex-start; margin-top: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 4px; padding: 1px 7px; color: var(--muted); }
+.rel a { margin-top: 10px; color: var(--maroon); font-weight: 600; }
+footer { background: var(--maroon-deep); color: var(--on-maroon-muted); font-size: 14px; padding: 20px 0; }
+@media (max-width: 480px) {
+  .brand-lock img { height: 38px; }
+  .brand { font-size: 19px; }
+  .story h2 { font-size: 24px; }
+}
