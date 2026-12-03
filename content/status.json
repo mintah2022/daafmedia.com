@@ -1,0 +1,425 @@
+{
+ "updated": "2026-12-03T17:44:48Z",
+ "feeds": [
+  {
+   "name": "Ghana Music",
+   "url": "https://www.ghanamusic.com/feed/",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "MyJoyOnline",
+   "url": "https://www.myjoyonline.com/entertainment/feed/",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "name": "Ameyaw Debrah",
+   "url": "https://ameyawdebrah.com/feed/",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+   "name": "Adomonline",
+   "url": "https://www.adomonline.com/category/entertainment/feed/",
+   "ok": false,
+   "count": 0,
+   "error": "ParseError: duplicate attribute: line 8, column 45"
+  },
+  {
+   "name": "Citi Newsroom",
+   "url": "https://citinewsroom.com/category/showbiz/feed/",
+   "ok": false,
+   "count": 0,
+   "error": "ParseError: syntax error: line 1, column 0"
+  },
+  {
+   "name": "GhanaWeb",
+   "url": "https://www.ghanaweb.com/GhanaHomePage/entertainment/rss.xml",
+   "ok": false,
+   "count": 0,
+   "error": "ParseError: not well-formed (invalid token): line 1, column 427"
+  },
+  {
+   "name": "Pulse Ghana",
+   "url": "https://www.pulse.com.gh/entertainment/rss",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Yen.com.gh",
+   "url": "https://yen.com.gh/rss/all.rss",
+   "ok": true,
+   "count": 15
+  },
+  {
+   "name": "GhanaNdwom",
+   "url": "https://ghanandwom.net/feed/",
+   "ok": false,
+   "count": 0,
+   "error": "URLError: <urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "name": "Music In Africa",
+   "url": "https://www.musicinafrica.net/rss.xml",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  }
+ ],
+ "channels": [
+  {
+   "name": "Shatta Wale",
+   "handle": "shattawale",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Sarkodie",
+   "handle": "sarkodie",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Stonebwoy",
+   "handle": "stonebwoy",
+   "ok": true,
+   "count": 1,
+   "channelTitle": "Stonebwoy"
+  },
+  {
+   "name": "Black Sherif",
+   "handle": "blacksherif",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "King Promise",
+   "handle": "kingpromise",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "KiDi",
+   "handle": "kidimusic",
+   "ok": true,
+   "count": 1,
+   "channelTitle": "KiDi"
+  },
+  {
+   "name": "Kuami Eugene",
+   "handle": "kuamieugene",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Medikal",
+   "handle": "medikal",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Gyakie",
+   "handle": "gyakie",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Camidoh",
+   "handle": "camidoh",
+   "ok": true,
+   "count": 1,
+   "channelTitle": "Camidoh"
+  },
+  {
+   "name": "Wendy Shay",
+   "handle": "wendyshayofficial",
+   "ok": true,
+   "count": 1,
+   "channelTitle": "Wendy Shay"
+  },
+  {
+   "name": "Kwesi Arthur",
+   "handle": "kwesiarthur",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Amaarae",
+   "handle": "amaarae",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "Amaarae"
+  },
+  {
+   "name": "R2Bees",
+   "handle": "r2bees",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Mr Drew",
+   "handle": "mrdrew",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "MrDrew"
+  },
+  {
+   "name": "Lasmid",
+   "handle": "lasmid",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kofi Kinaata",
+   "handle": "kofikinaata",
+   "ok": true,
+   "count": 2,
+   "channelTitle": "Kofi Kinaata"
+  },
+  {
+   "name": "Fameye",
+   "handle": "fameye",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "Fameye"
+  },
+  {
+   "name": "Olivetheboy",
+   "handle": "olivetheboy",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "King Paluta",
+   "handle": "kingpaluta",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "KING PALUTA"
+  },
+  {
+   "name": "Joe Mettle",
+   "handle": "joemettle",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Diana Hamilton",
+   "handle": "dianahamilton",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Sista Afia",
+   "handle": "sistaafia",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Darkovibes",
+   "handle": "darkovibes",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kelvyn Boy",
+   "handle": "kelvynboy",
+   "ok": true,
+   "count": 10,
+   "channelTitle": "Kelvyn Boy"
+  },
+  {
+   "name": "Larruso",
+   "handle": "larruso",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "Larruso"
+  },
+  {
+   "name": "Samini",
+   "handle": "samini",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "Sana A."
+  },
+  {
+   "name": "D-Black",
+   "handle": "dblackgh",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "Dblack Gh"
+  },
+  {
+   "name": "Joey B",
+   "handle": "joeyb",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "joeyb"
+  },
+  {
+   "name": "M.anifest",
+   "handle": "manifestive",
+   "ok": true,
+   "count": 2,
+   "channelTitle": "M.anifest"
+  },
+  {
+   "name": "Strongman",
+   "handle": "strongmanburner",
+   "ok": true,
+   "count": 3,
+   "channelTitle": "Strongman Burner"
+  },
+  {
+   "name": "Amerado",
+   "handle": "amerado",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Yaw Tog",
+   "handle": "yawtog",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "Yaw Tog"
+  },
+  {
+   "name": "Kofi Mole",
+   "handle": "kofimole",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Adina",
+   "handle": "adinathembi",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "MzVee",
+   "handle": "mzvee",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "mzvee"
+  },
+  {
+   "name": "Moliy",
+   "handle": "moliy",
+   "ok": true,
+   "count": 1,
+   "channelTitle": "MOLIY"
+  },
+  {
+   "name": "Kweku Flick",
+   "handle": "kwekuflick",
+   "ok": true,
+   "count": 2,
+   "channelTitle": "Kweku Flick"
+  },
+  {
+   "name": "Efya",
+   "handle": "efya",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "Donnette Finn"
+  },
+  {
+   "name": "Akwaboah",
+   "handle": "akwaboah",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "Akwaboah 2323"
+  },
+  {
+   "name": "Okyeame Kwame",
+   "handle": "okyeamekwame",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Piesie Esther",
+   "handle": "piesieesther",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "Piesie Esther"
+  },
+  {
+   "name": "Empress Gifty",
+   "handle": "empressgifty",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kojo Blak",
+   "handle": "kojoblak",
+   "ok": true,
+   "count": 1,
+   "channelTitle": "KOJO BLAK"
+  },
+  {
+   "name": "Beeztrap KOTM",
+   "handle": "beeztrapkotm",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "Beeztrap Kotm"
+  },
+  {
+   "name": "Jay Bahd",
+   "handle": "jaybahd",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "Jay Bahd"
+  },
+  {
+   "name": "O'Kenneth",
+   "handle": "okenneth",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "OKENNETH"
+  },
+  {
+   "name": "Lyrical Joe",
+   "handle": "lyricaljoe",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "lyricaljoe"
+  },
+  {
+   "name": "Edem",
+   "handle": "edem",
+   "ok": true,
+   "count": 0,
+   "channelTitle": "Paradise "
+  },
+  {
+   "name": "E.L",
+   "handle": "elrepgh",
+   "ok": false,
+   "count": 0,
+   "error": "HTTPError: HTTP Error 404: Not Found"
+  }
+ ]
+}
