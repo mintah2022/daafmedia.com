@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daaf Media Listener Site</title>
+<meta name="description" content="Daaf Media: Ghanaian and African music and live talk, streaming online from Ghana.">
+<meta name="theme-color" content="#790627">
+<link rel="icon" type="image/png" href="assets/icon-180.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the logo's own world. A white masthead carries the mark, a deep maroon
+   stage holds the headline and player, and gold is spent on the play button, the
+   headline's key word and the arch around Daff's portrait. */
+:root {
+  color-scheme: light;
+  --maroon: #790627;
+  --maroon-deep: #56041b;
+  --gold: #fab10c;
+  --gold-soft: #ffd66e;
+  --paper: #fffaf0;
+  --white: #ffffff;
+  --ink: #24060f;
+  --red: #c90012;
+  --line: rgba(36, 6, 15, 0.16);
+  --muted: rgba(36, 6, 15, 0.66);
+  --on-maroon-muted: rgba(255, 250, 240, 0.74);
+  --display: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+img { max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.lower :focus-visible, .top :focus-visible, .panel :focus-visible { outline-color: var(--maroon); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
+
+.notice { background: var(--ink); color: var(--paper); font-size: 14px; padding: 8px 0; }
+.notice[hidden] { display: none; }
+
+/* Masthead */
+.mast { background: var(--white); border-bottom: 4px solid var(--gold); }
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding-block: 12px;
+}
+.brand-lock { display: flex; align-items: center; gap: 12px; }
+.brand-lock img { height: 46px; width: auto; display: block; }
+.brand {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--maroon);
+}
+.clock { display: flex; align-items: center; gap: 10px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1.5px solid var(--maroon);
+  color: var(--maroon);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--maroon); }
+.pill.live { background: var(--red); border-color: var(--red); color: #fff; }
+.pill.live .dot { background: #fff; }
+
+/* Stage */
+.stage { background: var(--maroon); color: var(--paper); overflow: hidden; }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 48px;
+  align-items: end;
+  padding-block: 48px 0;
+}
+.hero-main { padding-bottom: 52px; min-width: 0; }
+h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(40px, 6.6vw, 80px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin: 0 0 16px;
+  text-wrap: balance;
+}
+h1 em { font-style: normal; color: var(--gold); }
+.lede { font-size: 18px; max-width: 34em; margin: 0 0 28px; color: var(--on-maroon-muted); }
+
+/* Portrait in a gold arch */
+.portrait { margin: 0; align-self: end; position: relative; max-width: 380px; justify-self: end; width: 100%; }
+.arch {
+  border: 6px solid var(--gold);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--maroon-deep);
+}
+.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block; }
+.portrait figcaption {
+  position: absolute;
+  left: -14px;
+  bottom: 28px;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1;
+  padding: 10px 14px;
+  border-radius: 4px;
+}
+
+/* Player panel */
+.panel {
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.label { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--maroon); }
+.sample-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--muted);
+  color: var(--muted);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.sample-tag[hidden] { display: none; }
+.now { display: flex; gap: 16px; align-items: center; min-width: 0; }
+.art {
+  flex: none;
+  width: 80px; height: 80px;
+  border-radius: 8px;
+  background: var(--maroon);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bars { display: flex; align-items: flex-end; gap: 5px; height: 34px; }
+.bars span { width: 7px; background: var(--gold); border-radius: 2px; height: 30%; }
+.bars span:nth-child(2) { height: 70%; }
+.bars span:nth-child(3) { height: 45%; }
+.bars span:nth-child(4) { height: 90%; }
+.playing .bars span { animation: bounce 0.9s ease-in-out infinite alternate; }
+.playing .bars span:nth-child(2) { animation-delay: -0.3s; }
+.playing .bars span:nth-child(3) { animation-delay: -0.6s; }
+.playing .bars span:nth-child(4) { animation-delay: -0.15s; }
+@keyframes bounce { from { height: 20%; } to { height: 100%; } }
+.now-text { min-width: 0; }
+.song { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.1; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.artist { color: var(--muted); overflow-wrap: anywhere; }
+.controls { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.play {
+  flex: none;
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--gold);
+  color: var(--maroon);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.play:hover { background: var(--gold-soft); }
+.play:active { transform: scale(0.96); }
+.play svg { width: 30px; height: 30px; fill: currentColor; }
+.play .i-pause, .play .i-load { display: none; }
+.is-playing .play .i-play, .is-loading .play .i-play { display: none; }
+.is-playing .play .i-pause { display: block; }
+.is-loading .play .i-load { display: block; animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.status { flex: 1 1 180px; min-width: 0; font-size: 14px; }
+.status strong { display: block; font-size: 16px; font-weight: 600; }
+.status span { color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; }
+.quality { display: inline-flex; border: 1.5px solid var(--line); border-radius: 8px; overflow: hidden; }
+.quality button { background: transparent; border: 0; padding: 8px 12px; cursor: pointer; font-size: 14px; text-align: left; line-height: 1.25; }
+.quality button small { display: block; color: var(--muted); font-size: 12px; }
+.quality button[aria-pressed="true"] { background: var(--maroon); color: var(--paper); }
+.quality button[aria-pressed="true"] small { color: var(--on-maroon-muted); }
+.volume { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.volume input { width: 130px; accent-color: var(--maroon); }
+.panel-foot {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+.ways { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--on-maroon-muted); }
+.ways b { color: var(--gold); font-weight: 600; }
+
+/* Lower sections */
+.lower-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 48px;
+  padding-block: 48px 56px;
+}
+h2 { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: -0.02em; line-height: 1.1; margin: 0; color: var(--maroon); }
+.sec-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.days { display: flex; gap: 6px; overflow-x: auto; padding: 4px 4px 8px; margin: 0 -4px 8px; }
+.days button { flex: none; background: transparent; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+.days button:hover { border-color: var(--maroon); }
+.days button[aria-pressed="true"] { background: var(--maroon); border-color: var(--maroon); color: var(--paper); }
+.sched { list-style: none; margin: 0; padding: 0; }
+.sched li {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.sched time { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted); white-space: nowrap; }
+.sched .show { font-weight: 600; }
+.sched .desc { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
+.kind { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.kind.talk { color: var(--maroon); }
+.sched li.on-now { background: var(--gold); border-radius: 8px; border-bottom-color: transparent; }
+.sched li.on-now time, .sched li.on-now .desc, .sched li.on-now .kind { color: var(--ink); }
+.on-flag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: var(--maroon);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+}
+.history { list-style: none; margin: 0; padding: 0; counter-reset: h; }
+.history li { counter-increment: h; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.history li::before { content: counter(h); font-variant-numeric: tabular-nums; color: var(--maroon); font-weight: 600; font-size: 14px; }
+.history b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.history span { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.contact { margin-top: 32px; }
+.contact p { margin: 8px 0 0; }
+.contact a { color: var(--maroon); font-weight: 600; }
+.contact[hidden] { display: none; }
+
+/* Family band */
+.family { background: var(--white); border-top: 1px solid var(--line); }
+.family-in { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; padding-block: 36px; }
+.family img { width: 190px; height: auto; flex: none; }
+.family p { margin: 0; max-width: 34em; flex: 1 1 280px; }
+.family strong { color: var(--maroon); }
+footer { background: var(--maroon-deep); color: var(--on-maroon-muted); font-size: 14px; padding: 20px 0; }
+
+@media (max-width: 860px) {
+  .hero, .lower-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hero { padding-block: 28px 0; }
+  .hero-main { padding-bottom: 0; }
+  .portrait { justify-self: center; max-width: 300px; }
+  .portrait figcaption { left: 0; }
+}
+@media (max-width: 480px) {
+  .panel { padding: 16px; }
+  .brand-lock img { height: 38px; }
+  .brand { font-size: 19px; }
+  .sched li { grid-template-columns: minmax(0, 1fr) auto; }
+  .sched time { grid-column: 1 / -1; }
+  .song { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playing .bars span, .is-loading .play .i-load { animation: none; }
+  .play { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="notice" id="notice" hidden>
+  <div class="wrap">Preview with sample songs. The play button starts working once your stream address is added to the settings block.</div>
+</div>
+
+<header class="mast">
+  <div class="wrap top">
+    <div class="brand-lock">
+      <img src="assets/logo-mark.png" alt="Daff Multimedia logo" width="400" height="210">
+      <div class="brand" id="brand">Daaf Media</div>
+    </div>
+    <div class="clock">
+      <span class="pill" id="airPill"><span class="dot"></span><span id="airText">Music</span></span>
+      <span>Accra <span id="clock">00:00</span> GMT</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="stage">
+    <div class="wrap hero">
+      <div class="hero-main">
+        <h1 id="tagline">Ghana's sound, online everywhere.</h1>
+        <p class="lede" id="lede">Highlife, hiplife, afrobeats and gospel from Ghana, hits from across Africa, and live talk every day. Free to hear on any phone or computer.</p>
+
+        <div class="panel" id="panel" aria-label="Radio player">
+          <div class="panel-head">
+            <span class="label" id="nowLabel">Now playing</span>
+            <span class="sample-tag" id="npSample" hidden>Sample</span>
+          </div>
+          <div class="now">
+            <div class="art" id="art">
+              <div class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="now-text">
+              <div class="song" id="song">Connecting</div>
+              <div class="artist" id="artist">&nbsp;</div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="play" id="play" type="button" aria-label="Play the live stream" aria-pressed="false">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.5v15H6zM13.5 4.5H18v15h-4.5z"/></svg>
+              <svg class="i-load" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-3a6 6 0 1 1-6-6z"/></svg>
+            </button>
+            <div class="status" id="status" role="status" aria-live="polite">
+              <strong id="statusMain">Press play to listen</strong>
+              <span id="statusSub">Live from Ghana</span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="quality" role="group" aria-label="Stream quality">
+              <button type="button" id="qStandard" aria-pressed="true">Standard<small>128 kbps</small></button>
+              <button type="button" id="qSaver" aria-pressed="false">Data saver<small>64 kbps</small></button>
+            </div>
+            <label class="volume" for="volume">Volume
+              <input type="range" id="volume" min="0" max="100" value="85">
+            </label>
+          </div>
+          <div class="panel-foot">
+            <span id="listeners">Listeners: 0</span>
+            <span id="showNow">On now: </span>
+          </div>
+        </div>
+
+        <ul class="ways">
+          <li><b>Standard</b> about 58 MB an hour</li>
+          <li><b>Data saver</b> about 29 MB an hour</li>
+          <li><b>On air</b> 24 hours, every day</li>
+        </ul>
+      </div>
+
+      <figure class="portrait">
+        <div class="arch"><img src="assets/daff.jpg" alt="Daff, wearing a white T-shirt and a cap, standing outdoors" width="600" height="750"></div>
+        <figcaption>Daff</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="lower">
+    <div class="wrap lower-grid">
+      <div>
+        <div class="sec-head">
+          <h2>Programme schedule</h2>
+          <span class="sample-tag" id="schedSample">Sample</span>
+        </div>
+        <div class="days" id="days" role="group" aria-label="Day of the week"></div>
+        <ul class="sched" id="sched"></ul>
+      </div>
+      <div>
+        <div class="sec-head">
+          <h2>Recently played</h2>
+          <span class="sample-tag" id="histSample" hidden>Sample</span>
+        </div>
+        <ol class="history" id="history"></ol>
+        <div class="contact" id="contact" hidden>
+          <h2>Talk to the studio</h2>
+          <p id="contactWhats" hidden>WhatsApp: <a id="whatsLink" href="#"></a></p>
+          <p id="contactMail" hidden>Email: <a id="mailLink" href="#"></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="family">
+    <div class="wrap family-in">
+      <img src="assets/logo-full.png" alt="Daff Multimedia. Capture. Create. Connect." width="720" height="632">
+      <p><strong>Daaf Media</strong> is the radio voice of Daff Multimedia. Capture. Create. Connect.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span id="footName">Daaf Media</span>. Streaming from Ghana to the world.</div>
+</footer>
+
+<script>
+/* ====================================================================
+   STATION SETTINGS: the only part you need to edit.
+   Leave the stream addresses empty to keep the page in preview mode.
+   ==================================================================== */
+const STATION = {
+  name: "Daaf Media",
+  tagline: "Ghana's sound, online everywhere.",
+  streams: {
+    standard: "",   // e.g. https://stream.daafmedia.com/listen/daaf_media/radio.mp3
+    saver: ""       // e.g. https://stream.daafmedia.com/listen/daaf_media/mobile.aac
+  },
+  nowPlayingUrl: "", // e.g. https://stream.daafmedia.com/api/nowplaying/daaf_media
+  whatsapp: "",      // e.g. +233201234567 (leave empty to hide)
+  email: "",         // e.g. studio@daafmedia.com (leave empty to hide)
+  scheduleIsSample: true,  // set to false once the schedule below is your real one
+
+  // Times are Accra time (GMT). days: 0 = Sunday ... 6 = Saturday. kind: "music" or "talk".
+  schedule: [
+    { days: [1,2,3,4,5], start: "00:00", end: "05:00", title: "Overnight Rotation", desc: "Non-stop Ghanaian and African hits", kind: "music" },
+    { days: [1,2,3,4,5], start: "05:00", end: "06:00", title: "Dawn Devotion", desc: "Morning word and gospel music", kind: "talk" },
+    { days: [1,2,3,4,5], start: "06:00", end: "10:00", title: "Morning Drive", desc: "Headlines, conversation and new releases", kind: "talk" },
+    { days: [1,2,3,4,5], start: "10:00", end: "12:00", title: "Highlife Classics", desc: "Guitar-band and burger highlife favourites", kind: "music" },
+    { days: [1,2,3,4,5], start: "12:00", end: "14:00", title: "Midday Talk", desc: "Interviews and listener calls", kind: "talk" },
+    { days: [1,2,3,4,5], start: "14:00", end: "17:00", title: "Hiplife and Afrobeats Mix", desc: "The afternoon music block", kind: "music" },
+    { days: [1,2,3,4,5], start: "17:00", end: "19:00", title: "Evening Drive", desc: "The day's stories with music for the road home", kind: "talk" },
+    { days: [1,2,3,4,5], start: "19:00", end: "21:00", title: "Africa Now", desc: "Naija, amapiano, bongo flava and francophone hits", kind: "music" },
+    { days: [1,2,3,4,5], start: "21:00", end: "24:00", title: "Late Night Lounge", desc: "Slow highlife and soul", kind: "music" },
+
+    { days: [6], start: "00:00", end: "06:00", title: "Overnight Rotation", desc: "Non-stop Ghanaian and African hits", kind: "music" },
+    { days: [6], start: "06:00", end: "10:00", title: "Weekend Breakfast", desc: "Easy music and weekend plans", kind: "talk" },
+    { days: [6], start: "10:00", end: "14:00", title: "Ghana Top 20 Countdown", desc: "The week's biggest songs", kind: "music" },
+    { days: [6], start: "14:00", end: "18:00", title: "Sports Saturday", desc: "Football talk and match-day updates", kind: "talk" },
+    { days: [6], start: "18:00", end: "24:00", title: "Saturday Party Mix", desc: "Six hours of dance-floor music", kind: "music" },
+
+    { days: [0], start: "00:00", end: "05:00", title: "Overnight Rotation", desc: "Non-stop Ghanaian and African hits", kind: "music" },
+    { days: [0], start: "05:00", end: "09:00", title: "Sunday Gospel", desc: "Praise, worship and a morning message", kind: "talk" },
+    { days: [0], start: "09:00", end: "12:00", title: "Praise Hour Music", desc: "Ghanaian gospel back to back", kind: "music" },
+    { days: [0], start: "12:00", end: "15:00", title: "Family Request Show", desc: "Your dedications and shout-outs", kind: "talk" },
+    { days: [0], start: "15:00", end: "18:00", title: "Highlife Sunday", desc: "Classics for a slow afternoon", kind: "music" },
+    { days: [0], start: "18:00", end: "21:00", title: "The Week in Review", desc: "A look back at the week's talking points", kind: "talk" },
+    { days: [0], start: "21:00", end: "24:00", title: "Sunday Slow Jams", desc: "Wind down before Monday", kind: "music" }
+  ]
+};
+
+/* Shown only in preview mode, before a stream is connected. */
+const SAMPLE = {
+  song: "Kwaku the Traveller", artist: "Black Sherif", listeners: 128,
+  history: [
+    ["Sunshine Day", "Osibisa"],
+    ["Aben Wo Ha", "Daddy Lumba"],
+    ["Adonai", "Sarkodie feat. Castro"],
+    ["Iron Boy", "Amakye Dede"],
+    ["Ye", "Burna Boy"],
+    ["Terminator", "King Promise"]
+  ]
+};
+
+/* ============================ Page logic ============================ */
+const $ = id => document.getElementById(id);
+const preview = !STATION.streams.standard;
+const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const mins = t => { const p = t.split(":"); return Number(p[0]) * 60 + Number(p[1]); };
+
+function store(key, value) {
+  try {
+    if (value === undefined) return localStorage.getItem(key);
+    localStorage.setItem(key, value);
+  } catch (e) { /* storage unavailable: carry on without it */ }
+  return null;
+}
+
+/* Accra is on GMT all year, so UTC time is Accra time. */
+function accraNow() {
+  const d = new Date();
+  return { day: d.getUTCDay(), minutes: d.getUTCHours() * 60 + d.getUTCMinutes(),
+           text: String(d.getUTCHours()).padStart(2, "0") + ":" + String(d.getUTCMinutes()).padStart(2, "0") };
+}
+function showsFor(day) {
+  return STATION.schedule.filter(s => s.days.includes(day)).sort((a, b) => mins(a.start) - mins(b.start));
+}
+function currentShow() {
+  const n = accraNow();
+  return showsFor(n.day).find(s => mins(s.start) <= n.minutes && n.minutes < mins(s.end)) || null;
+}
+
+/* ---------- Static text ---------- */
+$("brand").textContent = STATION.name;
+$("footName").textContent = STATION.name;
+$("tagline").textContent = STATION.tagline;
+document.title = STATION.name + " | Listen live";
+$("notice").hidden = !preview;
+$("schedSample").hidden = !STATION.scheduleIsSample;
+if (STATION.whatsapp || STATION.email) {
+  $("contact").hidden = false;
+  if (STATION.whatsapp) {
+    $("contactWhats").hidden = false;
+    $("whatsLink").textContent = STATION.whatsapp;
+    $("whatsLink").href = "https://wa.me/" + STATION.whatsapp.replace(/[^0-9]/g, "");
+  }
+  if (STATION.email) {
+    $("contactMail").hidden = false;
+    $("mailLink").textContent = STATION.email;
+    $("mailLink").href = "mailto:" + STATION.email;
+  }
+}
+
+/* ---------- Schedule ---------- */
+let shownDay = accraNow().day;
+function renderDays() {
+  const box = $("days");
+  box.textContent = "";
+  [1, 2, 3, 4, 5, 6, 0].forEach(d => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.id = "day-" + d;
+    b.textContent = DAY_NAMES[d] + (d === accraNow().day ? " (today)" : "");
+    b.setAttribute("aria-pressed", String(d === shownDay));
+    b.addEventListener("click", () => { shownDay = d; renderDays(); renderSchedule(); });
+    box.appendChild(b);
+  });
+}
+function renderSchedule() {
+  const list = $("sched");
+  const n = accraNow();
+  const live = currentShow();
+  list.textContent = "";
+  showsFor(shownDay).forEach(s => {
+    const li = document.createElement("li");
+    const onNow = shownDay === n.day && s === live;
+    if (onNow) li.className = "on-now";
+    const time = document.createElement("time");
+    time.textContent = s.start + " to " + (s.end === "24:00" ? "00:00" : s.end);
+    const show = document.createElement("span");
+    show.className = "show";
+    show.textContent = s.title;
+    if (onNow) {
+      const flag = document.createElement("span");
+      flag.className = "on-flag";
+      flag.textContent = "On now";
+      show.appendChild(flag);
+    }
+    const desc = document.createElement("span");
+    desc.className = "desc";
+    desc.textContent = s.desc;
+    show.appendChild(desc);
+    const kind = document.createElement("span");
+    kind.className = "kind " + s.kind;
+    kind.textContent = s.kind === "talk" ? "Talk" : "Music";
+    li.append(time, show, kind);
+    list.appendChild(li);
+  });
+}
+
+/* ---------- Clock and on-air state ---------- */
+let liveStreamer = "";
+function tick() {
+  const n = accraNow();
+  $("clock").textContent = n.text;
+  const show = currentShow();
+  $("showNow").textContent = "On now: " + (liveStreamer || (show ? show.title : STATION.name));
+  const talk = Boolean(liveStreamer) || (show && show.kind === "talk");
+  $("airPill").className = "pill" + (talk ? " live" : "");
+  $("airText").textContent = liveStreamer ? "Live" : (talk ? "Talk on air" : "Music");
+  renderSchedule();
+}
+
+/* ---------- Now playing ---------- */
+function setNowPlaying(song, artist, artUrl) {
+  $("song").textContent = song || STATION.name;
+  $("artist").textContent = artist || " ";
+  const art = $("art");
+  const old = art.querySelector("img");
+  if (artUrl) {
+    const img = old || document.createElement("img");
+    img.alt = "";
+    img.src = artUrl;
+    img.onerror = () => img.remove();
+    if (!old) art.appendChild(img);
+    art.querySelector(".bars").style.display = "none";
+  } else {
+    if (old) old.remove();
+    art.querySelector(".bars").style.display = "";
+  }
+  if ("mediaSession" in navigator && window.MediaMetadata) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: song || STATION.name, artist: artist || STATION.name, album: STATION.name });
+  }
+}
+function setHistory(rows) {
+  const list = $("history");
+  list.textContent = "";
+  rows.slice(0, 6).forEach(r => {
+    const li = document.createElement("li");
+    const div = document.createElement("div");
+    const b = document.createElement("b");
+    b.textContent = r[0];
+    const s = document.createElement("span");
+    s.textContent = r[1];
+    div.append(b, s);
+    li.appendChild(div);
+    list.appendChild(li);
+  });
+}
+async function refreshNowPlaying() {
+  if (!STATION.nowPlayingUrl) return;
+  try {
+    const res = await fetch(STATION.nowPlayingUrl, { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const np = await res.json();
+    const song = (np.now_playing && np.now_playing.song) || {};
+    liveStreamer = np.live && np.live.is_live ? (np.live.streamer_name || "Live show") : "";
+    $("nowLabel").textContent = liveStreamer ? "Live now" : "Now playing";
+    setNowPlaying(song.title || song.text, song.artist, song.art);
+    $("listeners").textContent = "Listeners: " + ((np.listeners && np.listeners.current) || 0);
+    setHistory((np.song_history || []).map(h => [h.song.title || h.song.text, h.song.artist || ""]));
+    tick();
+  } catch (e) {
+    /* Keep the last known song on screen; try again on the next round. */
+  }
+}
+
+/* ---------- Player ---------- */
+const panel = $("panel");
+let audio = null;
+let quality = store("radio-quality") === "saver" && STATION.streams.saver ? "saver" : "standard";
+let wantPlaying = false;
+
+function setState(state, main, sub) {
+  panel.classList.toggle("is-playing", state === "playing");
+  panel.classList.toggle("is-loading", state === "loading");
+  panel.classList.toggle("playing", state === "playing");
+  const playing = state === "playing" || state === "loading";
+  $("play").setAttribute("aria-pressed", String(playing));
+  $("play").setAttribute("aria-label", playing ? "Stop the live stream" : "Play the live stream");
+  $("statusMain").textContent = main;
+  $("statusSub").textContent = sub;
+}
+function streamUrl() {
+  const base = quality === "saver" && STATION.streams.saver ? STATION.streams.saver : STATION.streams.standard;
+  /* A fresh address each time makes the player join the live moment, not an old buffer. */
+  return base + (base.includes("?") ? "&" : "?") + "t=" + Date.now();
+}
+function qualityText() { return quality === "saver" ? "Data-saver stream, 64 kbps" : "Standard stream, 128 kbps"; }
+
+function start() {
+  if (preview) {
+    setState("idle", "No stream connected yet", "This is a preview. Add your stream address in the settings block.");
+    return;
+  }
+  wantPlaying = true;
+  if (!audio) {
+    audio = new Audio();
+    audio.preload = "none";
+    audio.addEventListener("playing", () => setState("playing", "You are listening live", qualityText()));
+    audio.addEventListener("waiting", () => { if (wantPlaying) setState("loading", "Buffering", "Waiting for your connection"); });
+    audio.addEventListener("error", () => {
+      if (!wantPlaying) return;
+      wantPlaying = false;
+      setState("idle", "The stream did not start", quality === "saver"
+        ? "Check your internet connection, then press play again."
+        : "Check your connection, or switch to Data saver and press play.");
+    });
+  }
+  audio.volume = Number($("volume").value) / 100;
+  audio.src = streamUrl();
+  setState("loading", "Connecting", qualityText());
+  audio.play().catch(() => {
+    if (!wantPlaying) return;
+    wantPlaying = false;
+    setState("idle", "Press play to listen", "Your browser blocked playback. Press play once more.");
+  });
+}
+function stop() {
+  wantPlaying = false;
+  if (audio) {
+    audio.pause();
+    audio.removeAttribute("src");   // stop downloading the stream while paused
+    audio.load();
+  }
+  setState("idle", "Press play to listen", "Live from Ghana");
+}
+$("play").addEventListener("click", () => (wantPlaying ? stop() : start()));
+
+function setQuality(q) {
+  quality = q;
+  store("radio-quality", q);
+  $("qStandard").setAttribute("aria-pressed", String(q === "standard"));
+  $("qSaver").setAttribute("aria-pressed", String(q === "saver"));
+  if (wantPlaying) start();
+}
+$("qStandard").addEventListener("click", () => setQuality("standard"));
+$("qSaver").addEventListener("click", () => setQuality("saver"));
+
+const savedVolume = Number(store("radio-volume"));
+if (savedVolume >= 1 && savedVolume <= 100) $("volume").value = savedVolume;
+$("volume").addEventListener("input", e => {
+  if (audio) audio.volume = Number(e.target.value) / 100;
+  store("radio-volume", e.target.value);
+});
+if ("mediaSession" in navigator) {
+  try {
+    navigator.mediaSession.setActionHandler("play", start);
+    navigator.mediaSession.setActionHandler("pause", stop);
+    navigator.mediaSession.setActionHandler("stop", stop);
+  } catch (e) { /* older browsers */ }
+}
+
+/* ---------- Start ---------- */
+setQuality(quality);
+renderDays();
+if (preview) {
+  $("npSample").hidden = false;
+  $("histSample").hidden = false;
+  setNowPlaying(SAMPLE.song, SAMPLE.artist, "");
+  $("listeners").textContent = "Listeners: " + SAMPLE.listeners;
+  setHistory(SAMPLE.history);
+} else {
+  setNowPlaying(STATION.name, "", "");
+  refreshNowPlaying();
+  setInterval(refreshNowPlaying, 15000);
+}
+tick();
+setInterval(tick, 30000);
+</script>
+</body>
+</html>
