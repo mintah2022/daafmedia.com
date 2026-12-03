@@ -281,10 +281,48 @@ h2 { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spac
 .contact a { color: var(--maroon); font-weight: 600; }
 .contact[hidden] { display: none; }
 
+/* Meet Daff */
+.meet { background: var(--white); border-top: 1px solid var(--line); }
+.meet-in { padding-block: 48px 56px; }
+.meet-lede { margin: 0 0 24px; max-width: 38em; color: var(--muted); font-size: 18px; }
+.gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.shot { margin: 0; position: relative; border-radius: 10px; overflow: hidden; background: var(--maroon-deep); }
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 4 / 5; }
+.shot.lead { grid-row: span 2; border: 5px solid var(--gold); }
+.shot.lead img { aspect-ratio: auto; object-position: 50% 20%; }
+.shot figcaption {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: rgba(36, 6, 15, 0.82);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 4px;
+}
+.shot.lead figcaption {
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 18px;
+  padding: 8px 12px;
+}
+
+/* Station sign */
+.sign { background: #0b0f22; }
+.sign img { display: block; width: 100%; max-width: 1120px; height: auto; margin: 0 auto; }
+
 /* Family band */
 .family { background: var(--white); border-top: 1px solid var(--line); }
 .family-in { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; padding-block: 36px; }
 .family img { width: 190px; height: auto; flex: none; }
+.family img.wide { width: 250px; border-radius: 8px; }
 .family p { margin: 0; max-width: 34em; flex: 1 1 280px; }
 .family strong { color: var(--maroon); }
 footer { background: var(--maroon-deep); color: var(--on-maroon-muted); font-size: 14px; padding: 20px 0; }
@@ -295,6 +333,9 @@ footer { background: var(--maroon-deep); color: var(--on-maroon-muted); font-siz
   .hero-main { padding-bottom: 0; }
   .portrait { justify-self: center; max-width: 300px; }
   .portrait figcaption { left: 0; }
+  .gallery { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .shot.lead { grid-column: span 2; grid-row: auto; }
+  .shot.lead img { aspect-ratio: 4 / 5; }
 }
 @media (max-width: 480px) {
   .panel { padding: 16px; }
@@ -415,9 +456,43 @@ footer { background: var(--maroon-deep); color: var(--on-maroon-muted); font-siz
     </div>
   </section>
 
+  <section class="meet">
+    <div class="wrap meet-in">
+      <div class="sec-head"><h2>Meet Daff</h2></div>
+      <p class="meet-lede">The face and voice behind Daaf Media, from the studio to the events and the people who make Ghana's music.</p>
+      <div class="gallery">
+        <figure class="shot lead">
+          <img src="assets/daff-shatta-wale.jpg" alt="Daff standing beside Shatta Wale" width="900" height="1125" loading="lazy">
+          <figcaption>Daff with Shatta Wale</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/daff-setup.jpg" alt="Daff setting up a phone on a tripod in a garden" width="520" height="650" loading="lazy">
+          <figcaption>Setting up to record</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/daff-poolside.jpg" alt="Daff in a white outfit beside a pool at night" width="530" height="662" loading="lazy">
+          <figcaption>On location</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/daff-white.jpg" alt="Daff smiling in a white jacket" width="440" height="550" loading="lazy">
+          <figcaption>Ready for the show</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/daff-evening.jpg" alt="Daff checking his phone beside a pool in the evening" width="560" height="700" loading="lazy">
+          <figcaption>After hours</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sign">
+    <img src="assets/radio-sign.jpg" alt="Illuminated sign reading Daff Online Radio FM" width="1280" height="630" loading="lazy">
+  </section>
+
   <section class="family">
     <div class="wrap family-in">
       <img src="assets/logo-full.png" alt="Daff Multimedia. Capture. Create. Connect." width="720" height="632">
+      <img class="wide" src="assets/mediah-sign.jpg" alt="Illuminated sign reading Daff Mediah" width="900" height="360" loading="lazy">
       <p><strong>Daaf Media</strong> is the radio voice of Daff Multimedia. Capture. Create. Connect.</p>
     </div>
   </section>
