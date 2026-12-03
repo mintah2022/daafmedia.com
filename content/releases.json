@@ -1,6 +1,60 @@
 {
- "updated": "2026-12-03T17:44:48Z",
+ "updated": "2026-12-03T17:46:56Z",
  "items": [
+  {
+   "date": "2026-12-03T09:00:10Z",
+   "artist": "Amerado",
+   "title": "Amerado - Efie Asem featuring Oseikrom Sikanii & Sista Afia (Visuaizer)",
+   "type": "Release",
+   "link": "https://www.youtube.com/watch?v=w679RZ26mFQ",
+   "cover": "https://i.ytimg.com/vi/w679RZ26mFQ/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCgaqWGHoqDOGhii7C9jOqFw"
+  },
+  {
+   "date": "2026-12-03T02:31:29Z",
+   "artist": "Darkovibes",
+   "title": "DarkoVibes X R2Bees - Me Ne Woa (Official Lyric Video)",
+   "type": "Lyric video",
+   "link": "https://www.youtube.com/watch?v=QCc0_-Bq9Q0",
+   "cover": "https://i.ytimg.com/vi/QCc0_-Bq9Q0/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCd5Sjl8xWqouHPFkkM3d1Ww"
+  },
+  {
+   "date": "2026-12-02T16:09:30Z",
+   "artist": "Shatta Wale",
+   "title": "SHATTA WALE - RICHMAN PROBLEM (OFFICIAL VIDEO)",
+   "type": "Video",
+   "link": "https://www.youtube.com/watch?v=63y6l2Yuo-A",
+   "cover": "https://i.ytimg.com/vi/63y6l2Yuo-A/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCb5XPdFG5KC05hy4mv0zi_A"
+  },
+  {
+   "date": "2026-11-29T17:00:06Z",
+   "artist": "Team Eternity Ghana",
+   "title": "Team Eternity Ghana - Attributes Led by Grace Charles, Alvina Cooper and Naana Asiedu",
+   "type": "Release",
+   "link": "https://www.youtube.com/watch?v=Ytw_QUyerVw",
+   "cover": "https://i.ytimg.com/vi/Ytw_QUyerVw/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCeygeE5xpyZScue9au7gGDA"
+  },
+  {
+   "date": "2026-11-27T21:34:27Z",
+   "artist": "Shatta Wale",
+   "title": "SHATTA WALE - FOUL (AUDIO SLIDE)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=4StC31nv42g",
+   "cover": "https://i.ytimg.com/vi/4StC31nv42g/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCb5XPdFG5KC05hy4mv0zi_A"
+  },
+  {
+   "date": "2026-11-27T20:31:40Z",
+   "artist": "Shatta Wale",
+   "title": "SHATTA WALE - YOU NUH BAD (AUDIO SLIDE)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=8aqGpX9Jmqs",
+   "cover": "https://i.ytimg.com/vi/8aqGpX9Jmqs/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCb5XPdFG5KC05hy4mv0zi_A"
+  },
   {
    "date": "2026-11-27T18:00:33Z",
    "artist": "Stonebwoy",
@@ -9,6 +63,429 @@
    "link": "https://www.youtube.com/watch?v=d3Kh9r9ty4k",
    "cover": "https://i.ytimg.com/vi/d3Kh9r9ty4k/hqdefault.jpg",
    "channelUrl": "https://www.youtube.com/channel/UCyY3qjWb8vgKyUov8iJwXyg"
+  },
+  {
+   "date": "2026-11-27T16:13:30Z",
+   "artist": "MOGmusic",
+   "title": "MOGmusic - YOU ARE THE LORD",
+   "type": "Release",
+   "link": "https://www.youtube.com/watch?v=MSYYVZ_MWVM",
+   "cover": "https://i.ytimg.com/vi/MSYYVZ_MWVM/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCjDCQoQeJMtxYmOx-Mif6OQ"
+  },
+  {
+   "date": "2026-11-27T16:00:08Z",
+   "artist": "Gyakie",
+   "title": "Gyakie - Speak (Official Music Video)",
+   "type": "Video",
+   "link": "https://www.youtube.com/watch?v=K9czYrkCe8g",
+   "cover": "https://i.ytimg.com/vi/K9czYrkCe8g/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCUgQUTanwUfI6yfg9N6u0lQ"
+  },
+  {
+   "date": "2026-11-27T14:00:11Z",
+   "artist": "Joe Mettle",
+   "title": "Joe Mettle ft. Kweku Teye - Okokroko (OfficialVideo)",
+   "type": "Video",
+   "link": "https://www.youtube.com/watch?v=0IXJpcBugII",
+   "cover": "https://i.ytimg.com/vi/0IXJpcBugII/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCEwvM8_QdsFIioyVIiGq01Q"
+  },
+  {
+   "date": "2026-11-27T12:06:19Z",
+   "artist": "Sarkodie",
+   "title": "Sarkodie - Promises ft J.Derobie (Visualizer)",
+   "type": "Visualizer",
+   "link": "https://www.youtube.com/watch?v=uaD2CtdwMnk",
+   "cover": "https://i.ytimg.com/vi/uaD2CtdwMnk/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC3lnDRwdK-CD2xjO-16zmmg"
+  },
+  {
+   "date": "2026-11-27T08:20:36Z",
+   "artist": "Medikal",
+   "title": "Medikal - Obu Ne Mu [ Whain Ba Nie ] (Audio Slide)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=ntRLKH2-tG0",
+   "cover": "https://i.ytimg.com/vi/ntRLKH2-tG0/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC71G4bTa62VAykgkMUSaY5w"
+  },
+  {
+   "date": "2026-11-27T08:18:09Z",
+   "artist": "Medikal",
+   "title": "Medikal Ft. Cina Soul - My Baby (Audio Slide)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=X5D1XdooZWM",
+   "cover": "https://i.ytimg.com/vi/X5D1XdooZWM/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC71G4bTa62VAykgkMUSaY5w"
+  },
+  {
+   "date": "2026-11-27T08:09:14Z",
+   "artist": "Medikal",
+   "title": "Medikal - Da F*ck (Audio Slide)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=gGlLgFkPVMo",
+   "cover": "https://i.ytimg.com/vi/gGlLgFkPVMo/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC71G4bTa62VAykgkMUSaY5w"
+  },
+  {
+   "date": "2026-11-27T00:00:10Z",
+   "artist": "Medikal",
+   "title": "Medikal - Flood (Audio Slide)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=0lyr7gR_xMo",
+   "cover": "https://i.ytimg.com/vi/0lyr7gR_xMo/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC71G4bTa62VAykgkMUSaY5w"
+  },
+  {
+   "date": "2026-11-27T00:00:10Z",
+   "artist": "Medikal",
+   "title": "Medikal - Lock In (Audio Slide)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=89EL0tfsBmo",
+   "cover": "https://i.ytimg.com/vi/89EL0tfsBmo/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC71G4bTa62VAykgkMUSaY5w"
+  },
+  {
+   "date": "2026-11-27T00:00:10Z",
+   "artist": "Medikal",
+   "title": "Medikal - Bone Shaker (Audio Slide)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=Cm40Jk_xodA",
+   "cover": "https://i.ytimg.com/vi/Cm40Jk_xodA/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC71G4bTa62VAykgkMUSaY5w"
+  },
+  {
+   "date": "2026-11-27T00:00:10Z",
+   "artist": "Medikal",
+   "title": "Medikal - Try Me (Audio Slide)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=mpF9ZJUqp2Q",
+   "cover": "https://i.ytimg.com/vi/mpF9ZJUqp2Q/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC71G4bTa62VAykgkMUSaY5w"
+  },
+  {
+   "date": "2026-11-27T00:00:10Z",
+   "artist": "Medikal",
+   "title": "Dreynoxx X Medikal - I'm The Man (Audio Slide)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=neHmGMPdGkA",
+   "cover": "https://i.ytimg.com/vi/neHmGMPdGkA/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC71G4bTa62VAykgkMUSaY5w"
+  },
+  {
+   "date": "2026-11-27T00:00:10Z",
+   "artist": "Medikal",
+   "title": "Medikal - Available (Audio Slide)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=sRjybxZvRnc",
+   "cover": "https://i.ytimg.com/vi/sRjybxZvRnc/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC71G4bTa62VAykgkMUSaY5w"
+  },
+  {
+   "date": "2026-11-27T00:00:09Z",
+   "artist": "Medikal",
+   "title": "Medikal - Room 16 (Audio Slide)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=CAAMuILOU8I",
+   "cover": "https://i.ytimg.com/vi/CAAMuILOU8I/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC71G4bTa62VAykgkMUSaY5w"
+  },
+  {
+   "date": "2026-11-27T00:00:09Z",
+   "artist": "Medikal",
+   "title": "Medikal - Naomi (Audio Slide)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=YLbCmXsWsbI",
+   "cover": "https://i.ytimg.com/vi/YLbCmXsWsbI/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC71G4bTa62VAykgkMUSaY5w"
+  },
+  {
+   "date": "2026-11-27T00:00:09Z",
+   "artist": "Medikal",
+   "title": "Medikal - La Bamba (Audio Slide)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=st9On6dBbBg",
+   "cover": "https://i.ytimg.com/vi/st9On6dBbBg/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC71G4bTa62VAykgkMUSaY5w"
+  },
+  {
+   "date": "2026-11-27T00:00:08Z",
+   "artist": "Medikal",
+   "title": "Medikal - Damn (Audio Slide)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=AFL9wc72XNY",
+   "cover": "https://i.ytimg.com/vi/AFL9wc72XNY/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC71G4bTa62VAykgkMUSaY5w"
+  },
+  {
+   "date": "2026-11-27T00:00:08Z",
+   "artist": "Medikal",
+   "title": "Medikal - Call of duty 12 (Audio Slide)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=Aw34UBFpvJ8",
+   "cover": "https://i.ytimg.com/vi/Aw34UBFpvJ8/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC71G4bTa62VAykgkMUSaY5w"
+  },
+  {
+   "date": "2026-11-27T00:00:08Z",
+   "artist": "Medikal",
+   "title": "Medikal - Dede (Audio Slide)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=GLO7Acs4beU",
+   "cover": "https://i.ytimg.com/vi/GLO7Acs4beU/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC71G4bTa62VAykgkMUSaY5w"
+  },
+  {
+   "date": "2026-11-26T12:00:23Z",
+   "artist": "Black Sherif",
+   "title": "Black Sherif - Jolie (Official Video)",
+   "type": "Video",
+   "link": "https://www.youtube.com/watch?v=KSX12MayXF8",
+   "cover": "https://i.ytimg.com/vi/KSX12MayXF8/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCKfrbVDBEq-wcYC4rUzEosA"
+  },
+  {
+   "date": "2026-11-24T19:00:09Z",
+   "artist": "Akwaboah",
+   "title": "Akwaboah X Wendy Shay - Me Pe [Music Video]",
+   "type": "Video",
+   "link": "https://www.youtube.com/watch?v=BmCQirGkWG4",
+   "cover": "https://i.ytimg.com/vi/BmCQirGkWG4/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCuYFI7mEqu6FjqeHKqytPSQ"
+  },
+  {
+   "date": "2026-11-20T14:00:09Z",
+   "artist": "Joe Mettle",
+   "title": "Joe Mettle ft. Hle & Prophet Edem - Jehovah (Official Video)",
+   "type": "Video",
+   "link": "https://www.youtube.com/watch?v=iVQT6_UUs9o",
+   "cover": "https://i.ytimg.com/vi/iVQT6_UUs9o/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCEwvM8_QdsFIioyVIiGq01Q"
+  },
+  {
+   "date": "2026-11-20T07:32:15Z",
+   "artist": "Sista Afia",
+   "title": "Sista Afia, MEDIKAL - BALCONY ( Audio Slide)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=YrYRnakY3J0",
+   "cover": "https://i.ytimg.com/vi/YrYRnakY3J0/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCGC-zsPsnhdST9qk77vXiEw"
+  },
+  {
+   "date": "2026-11-19T17:17:15Z",
+   "artist": "Sista Afia",
+   "title": "Sista Afia - Motherfxcker (Clean Version)",
+   "type": "Release",
+   "link": "https://www.youtube.com/watch?v=YTkUEL7oSLM",
+   "cover": "https://i.ytimg.com/vi/YTkUEL7oSLM/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCGC-zsPsnhdST9qk77vXiEw"
+  },
+  {
+   "date": "2026-11-19T09:00:35Z",
+   "artist": "Adina",
+   "title": "Adina Thembi x Mayorkun - We Dey Try (Official Video)",
+   "type": "Video",
+   "link": "https://www.youtube.com/watch?v=cxcur_4WQaU",
+   "cover": "https://i.ytimg.com/vi/cxcur_4WQaU/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCFPHp8QkZQDXvTmEzzYpI4Q"
+  },
+  {
+   "date": "2026-11-19T00:00:11Z",
+   "artist": "Kwesi Arthur",
+   "title": "Kwesi Arthur - Home (Official Music Video)",
+   "type": "Video",
+   "link": "https://www.youtube.com/watch?v=hdNIN_faFeY",
+   "cover": "https://i.ytimg.com/vi/hdNIN_faFeY/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC1CwoVYDeQys8_cgIF6XoMQ"
+  },
+  {
+   "date": "2026-11-15T13:29:06Z",
+   "artist": "Shatta Wale",
+   "title": "SHATTA WALE - RICHMAN PROBLEM (AUDIO SLIDE)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=4gaLLCDbySQ",
+   "cover": "https://i.ytimg.com/vi/4gaLLCDbySQ/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCb5XPdFG5KC05hy4mv0zi_A"
+  },
+  {
+   "date": "2026-11-14T09:00:10Z",
+   "artist": "Team Eternity Ghana",
+   "title": "Team Eternity Ghana - Mensuro ft Noah Kwaku Boakye Yiadom",
+   "type": "Release",
+   "link": "https://www.youtube.com/watch?v=C7LtHuNFQBE",
+   "cover": "https://i.ytimg.com/vi/C7LtHuNFQBE/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCeygeE5xpyZScue9au7gGDA"
+  },
+  {
+   "date": "2026-11-13T14:00:11Z",
+   "artist": "Joe Mettle",
+   "title": "Joe Mettle ft. Oncemore Six - Yahweh",
+   "type": "Release",
+   "link": "https://www.youtube.com/watch?v=c1NOP0tAnT4",
+   "cover": "https://i.ytimg.com/vi/c1NOP0tAnT4/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCEwvM8_QdsFIioyVIiGq01Q"
+  },
+  {
+   "date": "2026-11-13T10:04:07Z",
+   "artist": "Akwaboah",
+   "title": "Akwaboah Ft Lyrical Joe - Cuddle [Audio Slide]",
+   "type": "Lyric video",
+   "link": "https://www.youtube.com/watch?v=fx4epmYpNH8",
+   "cover": "https://i.ytimg.com/vi/fx4epmYpNH8/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCuYFI7mEqu6FjqeHKqytPSQ"
+  },
+  {
+   "date": "2026-11-13T00:48:33Z",
+   "artist": "Shatta Wale",
+   "title": "SHATTA WALE - BIG ONE (AUDIO SLIDE)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=ubVjlN-k_h8",
+   "cover": "https://i.ytimg.com/vi/ubVjlN-k_h8/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCb5XPdFG5KC05hy4mv0zi_A"
+  },
+  {
+   "date": "2026-11-12T23:00:11Z",
+   "artist": "Joe Mettle",
+   "title": "Joe Mettle ft. Naa Mercy - I Stand in Awe (Official Audio)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=5XqYnvL_lNs",
+   "cover": "https://i.ytimg.com/vi/5XqYnvL_lNs/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCEwvM8_QdsFIioyVIiGq01Q"
+  },
+  {
+   "date": "2026-11-12T23:00:11Z",
+   "artist": "Joe Mettle",
+   "title": "Joe Mettle ft. Oncemore Six - Yahweh 2.0 (Official Audio)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=NyQlOmnpRa8",
+   "cover": "https://i.ytimg.com/vi/NyQlOmnpRa8/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCEwvM8_QdsFIioyVIiGq01Q"
+  },
+  {
+   "date": "2026-11-12T23:00:10Z",
+   "artist": "Joe Mettle",
+   "title": "Joe Mettle ft. Kweku Teye - Okokroko (Official Audio)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=dKdHH61s6hk",
+   "cover": "https://i.ytimg.com/vi/dKdHH61s6hk/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCEwvM8_QdsFIioyVIiGq01Q"
+  },
+  {
+   "date": "2026-11-12T23:00:09Z",
+   "artist": "Joe Mettle",
+   "title": "Joe Mettle ft. Prophet Edem Julius-Cudjoe - Sermonette (Official Audio)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=CENGrvVRS5A",
+   "cover": "https://i.ytimg.com/vi/CENGrvVRS5A/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCEwvM8_QdsFIioyVIiGq01Q"
+  },
+  {
+   "date": "2026-11-12T23:00:09Z",
+   "artist": "Joe Mettle",
+   "title": "Joe Mettle ft. Kweku Teye - Okokroko 2.0 (Official Audio)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=RGJ-LkuSFRM",
+   "cover": "https://i.ytimg.com/vi/RGJ-LkuSFRM/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCEwvM8_QdsFIioyVIiGq01Q"
+  },
+  {
+   "date": "2026-11-12T23:00:07Z",
+   "artist": "Joe Mettle",
+   "title": "Joe Mettle ft. Oncemore Six - Yahweh (Official Audio)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=-wvx9R4PhWs",
+   "cover": "https://i.ytimg.com/vi/-wvx9R4PhWs/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCEwvM8_QdsFIioyVIiGq01Q"
+  },
+  {
+   "date": "2026-11-12T23:00:07Z",
+   "artist": "Joe Mettle",
+   "title": "Joe Mettle ft. Hle & Prophet Edem - Jehovah (Official Audio)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=klnK5uHxqko",
+   "cover": "https://i.ytimg.com/vi/klnK5uHxqko/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCEwvM8_QdsFIioyVIiGq01Q"
+  },
+  {
+   "date": "2026-11-12T23:00:06Z",
+   "artist": "Joe Mettle",
+   "title": "Joe Mettle ft. Rhema Onuoha - Mercy (Official Audio)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=gVsuIxQL8l8",
+   "cover": "https://i.ytimg.com/vi/gVsuIxQL8l8/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCEwvM8_QdsFIioyVIiGq01Q"
+  },
+  {
+   "date": "2026-11-12T20:45:06Z",
+   "artist": "Akwaboah",
+   "title": "Akwaboah - Slow Down [Audio Slide]",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=eQ9r9zM9JCs",
+   "cover": "https://i.ytimg.com/vi/eQ9r9zM9JCs/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCuYFI7mEqu6FjqeHKqytPSQ"
+  },
+  {
+   "date": "2026-11-12T20:40:07Z",
+   "artist": "Sarkodie",
+   "title": "Sarkodie - Nobody ft. Remy Adan (Visualizer)",
+   "type": "Visualizer",
+   "link": "https://www.youtube.com/watch?v=lmdr19YRowg",
+   "cover": "https://i.ytimg.com/vi/lmdr19YRowg/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UC3lnDRwdK-CD2xjO-16zmmg"
+  },
+  {
+   "date": "2026-11-12T20:27:52Z",
+   "artist": "Akwaboah",
+   "title": "Akwaboah Ft Efya - Lonely {Audio Slide}",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=W13FFfzIsss",
+   "cover": "https://i.ytimg.com/vi/W13FFfzIsss/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCuYFI7mEqu6FjqeHKqytPSQ"
+  },
+  {
+   "date": "2026-11-12T16:35:38Z",
+   "artist": "Shatta Wale",
+   "title": "SHATTA WALE - WINDOW (AUDIO SLIDE)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=l_1xNwDIYhg",
+   "cover": "https://i.ytimg.com/vi/l_1xNwDIYhg/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCb5XPdFG5KC05hy4mv0zi_A"
+  },
+  {
+   "date": "2026-11-11T06:45:08Z",
+   "artist": "Akwaboah",
+   "title": "Akwaboah X Wendy Shay - Me Pe",
+   "type": "Release",
+   "link": "https://www.youtube.com/watch?v=FCscCgq7nOA",
+   "cover": "https://i.ytimg.com/vi/FCscCgq7nOA/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCuYFI7mEqu6FjqeHKqytPSQ"
+  },
+  {
+   "date": "2026-11-11T06:30:09Z",
+   "artist": "Akwaboah",
+   "title": "Akwaboah X Fameye - Mmoa",
+   "type": "Release",
+   "link": "https://www.youtube.com/watch?v=r1wrtbzVxBM",
+   "cover": "https://i.ytimg.com/vi/r1wrtbzVxBM/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCuYFI7mEqu6FjqeHKqytPSQ"
+  },
+  {
+   "date": "2026-11-11T06:15:07Z",
+   "artist": "Akwaboah",
+   "title": "Akwaboah - Man no be God",
+   "type": "Release",
+   "link": "https://www.youtube.com/watch?v=TjG52YQkISw",
+   "cover": "https://i.ytimg.com/vi/TjG52YQkISw/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCuYFI7mEqu6FjqeHKqytPSQ"
+  },
+  {
+   "date": "2026-11-11T06:00:07Z",
+   "artist": "Akwaboah",
+   "title": "Akwaboah X Minister OJ - Spirit",
+   "type": "Release",
+   "link": "https://www.youtube.com/watch?v=4B-anBrrxrA",
+   "cover": "https://i.ytimg.com/vi/4B-anBrrxrA/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCuYFI7mEqu6FjqeHKqytPSQ"
   },
   {
    "date": "2026-11-09T19:00:08Z",
@@ -29,6 +506,15 @@
    "channelUrl": "https://www.youtube.com/channel/UCOXLxIYBBeRfWzBhbV-2iyw"
   },
   {
+   "date": "2026-11-06T07:29:56Z",
+   "artist": "Quamina MP",
+   "title": "Quamina Mp x Kofi Mole - ESHISHI (Audio Slide)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=kpFciwO9Ku8",
+   "cover": "https://i.ytimg.com/vi/kpFciwO9Ku8/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCPciwYxc20R_1_VmObEbRmQ"
+  },
+  {
    "date": "2026-11-06T02:11:02Z",
    "artist": "Strongman",
    "title": "Strongman - Disco ft. Kweku Darlington [Audio Slide]",
@@ -38,6 +524,15 @@
    "channelUrl": "https://www.youtube.com/channel/UCi9Q7BqojVxhBwKieP1pZww"
   },
   {
+   "date": "2026-11-04T19:05:04Z",
+   "artist": "Akwaboah",
+   "title": "Akwaboah - Spirit [Introduction]",
+   "type": "Release",
+   "link": "https://www.youtube.com/watch?v=tzzOdtoiAXo",
+   "cover": "https://i.ytimg.com/vi/tzzOdtoiAXo/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCuYFI7mEqu6FjqeHKqytPSQ"
+  },
+  {
    "date": "2026-11-04T18:40:17Z",
    "artist": "Kofi Kinaata",
    "title": "Kofi Kinaata - Boot 4 Boot (Lyrics Video)",
@@ -45,186 +540,6 @@
    "link": "https://www.youtube.com/watch?v=iZ1Mchy83vg",
    "cover": "https://i.ytimg.com/vi/iZ1Mchy83vg/hqdefault.jpg",
    "channelUrl": "https://www.youtube.com/channel/UCCWbYx5uFpAeI_Angc92mmA"
-  },
-  {
-   "date": "2026-11-02T13:38:25Z",
-   "artist": "Kofi Kinaata",
-   "title": "Kofi Kinaata - Boot 4 Boot (Audio Slide)",
-   "type": "Audio",
-   "link": "https://www.youtube.com/watch?v=pJzjCi9SHMA",
-   "cover": "https://i.ytimg.com/vi/pJzjCi9SHMA/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UCCWbYx5uFpAeI_Angc92mmA"
-  },
-  {
-   "date": "2026-10-30T15:00:26Z",
-   "artist": "KiDi",
-   "title": "KiDi - Crazy World (Official Visualizer)",
-   "type": "Visualizer",
-   "link": "https://www.youtube.com/watch?v=uAyfb7J_SK0",
-   "cover": "https://i.ytimg.com/vi/uAyfb7J_SK0/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UCh3Kj3ckrz1VtSGWXue9t7g"
-  },
-  {
-   "date": "2026-10-30T00:00:07Z",
-   "artist": "Kelvyn Boy",
-   "title": "Kelvyn Boy - ABILITY (Official Video)",
-   "type": "Video",
-   "link": "https://www.youtube.com/watch?v=OyZpU8VhJoI",
-   "cover": "https://i.ytimg.com/vi/OyZpU8VhJoI/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UC8DpPYqNnPwi6cIvIzivawg"
-  },
-  {
-   "date": "2026-10-29T00:00:27Z",
-   "artist": "M.anifest",
-   "title": "M.anifest x Black Sherif - ROAD RAGE",
-   "type": "Release",
-   "link": "https://www.youtube.com/watch?v=I66Y8fElmrg",
-   "cover": "https://i.ytimg.com/vi/I66Y8fElmrg/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UCTK68Kf8-YbRhYGrfBhODGg"
-  },
-  {
-   "date": "2026-10-24T10:34:39Z",
-   "artist": "Kweku Flick",
-   "title": "Kweku Flick , Shatta Wale - Sweet ( Visualizer)",
-   "type": "Visualizer",
-   "link": "https://www.youtube.com/watch?v=_AtakP2hGqQ",
-   "cover": "https://i.ytimg.com/vi/_AtakP2hGqQ/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UCSTpVOtf-QxLjuKpEFF6TAw"
-  },
-  {
-   "date": "2026-10-23T00:00:07Z",
-   "artist": "Kojo Blak",
-   "title": "KOJO BLAK - ABILITY (with Medikal & Beatz Vampire) [Official Visualizer]",
-   "type": "Visualizer",
-   "link": "https://www.youtube.com/watch?v=mF0aoccDo9U",
-   "cover": "https://i.ytimg.com/vi/mF0aoccDo9U/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UCFifpZudYUgMHWdTlAf4zLQ"
-  },
-  {
-   "date": "2026-10-21T06:11:50Z",
-   "artist": "Kweku Flick",
-   "title": "Kweku Flick , Shatta Wale - SWEET (Audioslide)",
-   "type": "Audio",
-   "link": "https://www.youtube.com/watch?v=5tlhvcIjaZc",
-   "cover": "https://i.ytimg.com/vi/5tlhvcIjaZc/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UCSTpVOtf-QxLjuKpEFF6TAw"
-  },
-  {
-   "date": "2026-10-20T18:16:16Z",
-   "artist": "Kelvyn Boy",
-   "title": "Kelvyn Boy Ft Lalid & Strongman - I (Lyric Visualizer)",
-   "type": "Lyric video",
-   "link": "https://www.youtube.com/watch?v=e8wvA6kZuRo",
-   "cover": "https://i.ytimg.com/vi/e8wvA6kZuRo/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UC8DpPYqNnPwi6cIvIzivawg"
-  },
-  {
-   "date": "2026-10-20T18:16:13Z",
-   "artist": "Kelvyn Boy",
-   "title": "Kelvyn Boy Ft. Mellisa - Sorry (Lyric Visualizer)",
-   "type": "Lyric video",
-   "link": "https://www.youtube.com/watch?v=0IJrAuRkKJA",
-   "cover": "https://i.ytimg.com/vi/0IJrAuRkKJA/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UC8DpPYqNnPwi6cIvIzivawg"
-  },
-  {
-   "date": "2026-10-20T18:16:10Z",
-   "artist": "Kelvyn Boy",
-   "title": "Kelvyn Boy Ft Cina Soul - Millions (Lyric Visualizer)",
-   "type": "Lyric video",
-   "link": "https://www.youtube.com/watch?v=yzaQZ_DoD-A",
-   "cover": "https://i.ytimg.com/vi/yzaQZ_DoD-A/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UC8DpPYqNnPwi6cIvIzivawg"
-  },
-  {
-   "date": "2026-10-20T18:16:05Z",
-   "artist": "Kelvyn Boy",
-   "title": "Kelvyn Boy - Pioneer (Lyric Visualizer)",
-   "type": "Lyric video",
-   "link": "https://www.youtube.com/watch?v=zAHui_6JXW4",
-   "cover": "https://i.ytimg.com/vi/zAHui_6JXW4/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UC8DpPYqNnPwi6cIvIzivawg"
-  },
-  {
-   "date": "2026-10-17T14:06:11Z",
-   "artist": "Kelvyn Boy",
-   "title": "Kelvyn Boy - MILLIONS ft Cina Soul (Official Visualizer)",
-   "type": "Visualizer",
-   "link": "https://www.youtube.com/watch?v=e3efNUY5r2k",
-   "cover": "https://i.ytimg.com/vi/e3efNUY5r2k/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UC8DpPYqNnPwi6cIvIzivawg"
-  },
-  {
-   "date": "2026-10-13T13:15:15Z",
-   "artist": "Kelvyn Boy",
-   "title": "Kelvyn Boy - 1942 (Lyric Visualizer)",
-   "type": "Lyric video",
-   "link": "https://www.youtube.com/watch?v=GS3anUmtztg",
-   "cover": "https://i.ytimg.com/vi/GS3anUmtztg/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UC8DpPYqNnPwi6cIvIzivawg"
-  },
-  {
-   "date": "2026-10-13T13:15:08Z",
-   "artist": "Kelvyn Boy",
-   "title": "Kelvyn Boy Ft Kuami Eugene - All Over (Lyric Visualizer)",
-   "type": "Lyric video",
-   "link": "https://www.youtube.com/watch?v=y-zWHvHAdUg",
-   "cover": "https://i.ytimg.com/vi/y-zWHvHAdUg/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UC8DpPYqNnPwi6cIvIzivawg"
-  },
-  {
-   "date": "2026-10-13T13:15:04Z",
-   "artist": "Kelvyn Boy",
-   "title": "Kelvyn Boy - Ability (Lyric Visualizer)",
-   "type": "Lyric video",
-   "link": "https://www.youtube.com/watch?v=gWDmA-sAr50",
-   "cover": "https://i.ytimg.com/vi/gWDmA-sAr50/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UC8DpPYqNnPwi6cIvIzivawg"
-  },
-  {
-   "date": "2026-10-13T13:14:59Z",
-   "artist": "Kelvyn Boy",
-   "title": "Kelvyn Boy Ft. Medikal - Allo (Lyric Visualizer)",
-   "type": "Lyric video",
-   "link": "https://www.youtube.com/watch?v=IBjtcWvW3To",
-   "cover": "https://i.ytimg.com/vi/IBjtcWvW3To/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UC8DpPYqNnPwi6cIvIzivawg"
-  },
-  {
-   "date": "2026-10-07T16:00:07Z",
-   "artist": "Camidoh",
-   "title": "Camidoh - Amina",
-   "type": "Release",
-   "link": "https://www.youtube.com/watch?v=OEckdTAKFHk",
-   "cover": "https://i.ytimg.com/vi/OEckdTAKFHk/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UCp92UWhVaZO2mCBz0xMyOhA"
-  },
-  {
-   "date": "2026-10-02T10:00:38Z",
-   "artist": "Strongman",
-   "title": "Strongman - Everlasting ft. Ayisi [Lyrics Video]",
-   "type": "Lyric video",
-   "link": "https://www.youtube.com/watch?v=WRhdnIwwGqw",
-   "cover": "https://i.ytimg.com/vi/WRhdnIwwGqw/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UCi9Q7BqojVxhBwKieP1pZww"
-  },
-  {
-   "date": "2026-09-17T12:00:20Z",
-   "artist": "M.anifest",
-   "title": "M.anifest x O'Kenneth x wavypae - ON TEN",
-   "type": "Release",
-   "link": "https://www.youtube.com/watch?v=FOicVHd-XTo",
-   "cover": "https://i.ytimg.com/vi/FOicVHd-XTo/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UCTK68Kf8-YbRhYGrfBhODGg"
-  },
-  {
-   "date": "2026-09-10T19:30:36Z",
-   "artist": "Strongman",
-   "title": "Strongman - The Statement [Visualizer]",
-   "type": "Visualizer",
-   "link": "https://www.youtube.com/watch?v=BLMoQAD3GGg",
-   "cover": "https://i.ytimg.com/vi/BLMoQAD3GGg/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UCi9Q7BqojVxhBwKieP1pZww"
   }
  ]
 }
