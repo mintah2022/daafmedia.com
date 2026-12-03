@@ -1,0 +1,47 @@
+{
+  "name": "Daff Online Radio FM",
+  "short_name": "Daff Radio",
+  "description": "The rhythm of your life. Ghanaian and African music and live talk.",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#56041b",
+  "theme_color": "#790627",
+  "lang": "en",
+  "categories": [
+    "music",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Entertainment news",
+      "url": "/news"
+    },
+    {
+      "name": "New releases",
+      "url": "/releases"
+    }
+  ]
+}

@@ -8,6 +8,11 @@
 <meta name="theme-color" content="#790627">
 <link rel="icon" type="image/png" href="assets/icon-180.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Daff Radio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -705,7 +710,10 @@ function setNowPlaying(song, artist, artUrl) {
     art.querySelector(".bars").style.display = "";
   }
   if ("mediaSession" in navigator && window.MediaMetadata) {
-    navigator.mediaSession.metadata = new MediaMetadata({ title: song || STATION.name, artist: artist || STATION.name, album: STATION.name });
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: song || STATION.name, artist: artist || STATION.name, album: STATION.name,
+      artwork: artUrl ? [{ src: artUrl }] : [{ src: "assets/icon-512.png", sizes: "512x512", type: "image/png" }]
+    });
   }
 }
 function setHistory(rows) {
@@ -810,6 +818,14 @@ function stop() {
   setState("idle", "Press play to listen", "Live from Ghana");
 }
 $("play").addEventListener("click", () => (wantPlaying ? stop() : start()));
+// Lock-screen, headset and car controls
+if ("mediaSession" in navigator) {
+  try {
+    navigator.mediaSession.setActionHandler("play", () => start());
+    navigator.mediaSession.setActionHandler("pause", () => stop());
+    navigator.mediaSession.setActionHandler("stop", () => stop());
+  } catch (e) {}
+}
 
 function setQuality(q) {
   quality = q;
@@ -852,5 +868,6 @@ if (preview) {
 tick();
 setInterval(tick, 30000);
 </script>
+<script src="assets/app.js"></script>
 </body>
 </html>
