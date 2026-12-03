@@ -1,18 +1,6 @@
 {
- "updated": "2026-12-03T17:46:56Z",
+ "updated": "2026-12-03T17:50:03Z",
  "feeds": [
-  {
-   "name": "Yen.com.gh",
-   "url": "https://yen.com.gh/rss/all.rss",
-   "ok": true,
-   "count": 3
-  },
-  {
-   "name": "MyJoyOnline",
-   "url": "https://www.myjoyonline.com/feed/",
-   "ok": true,
-   "count": 0
-  },
   {
    "name": "Adomonline",
    "url": "https://www.adomonline.com/category/entertainment/feed/",
@@ -20,22 +8,40 @@
    "count": 15
   },
   {
-   "name": "Citi Newsroom",
-   "url": "https://citinewsroom.com/category/showbiz/feed/",
-   "ok": true,
-   "count": 0
-  },
-  {
-   "name": "GhanaWeb",
-   "url": "https://www.ghanaweb.com/GhanaHomePage/entertainment/rss.xml",
-   "ok": true,
-   "count": 0
-  },
-  {
    "name": "3News",
    "url": "https://3news.com/showbiz/feed/",
    "ok": true,
    "count": 15
+  },
+  {
+   "name": "The Ghana Report",
+   "url": "https://www.theghanareport.com/category/entertainment/feed/",
+   "ok": true,
+   "count": 10
+  },
+  {
+   "name": "Ghana News Agency",
+   "url": "https://gna.org.gh/category/entertainment/feed/",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "name": "Yen.com.gh",
+   "url": "https://yen.com.gh/rss/all.rss",
+   "ok": true,
+   "count": 3
+  },
+  {
+   "name": "ZionFelix",
+   "url": "https://www.zionfelix.net/feed/",
+   "ok": true,
+   "count": 2
+  },
+  {
+   "name": "GhPage",
+   "url": "https://www.ghpage.com/feed/",
+   "ok": true,
+   "count": 0
   },
   {
    "name": "News Ghana",
@@ -45,89 +51,16 @@
    "error": "TimeoutError: The read operation timed out"
   },
   {
-   "name": "GhPage",
-   "url": "https://www.ghpage.com/feed/",
-   "ok": true,
-   "count": 6
-  },
-  {
-   "name": "GhBase",
-   "url": "https://www.ghbase.com/feed/",
-   "ok": false,
-   "count": 0,
-   "error": "HTTPError: HTTP Error 404: Not Found"
-  },
-  {
-   "name": "ZionFelix",
-   "url": "https://www.zionfelix.net/feed/",
-   "ok": true,
-   "count": 10
-  },
-  {
-   "name": "Ghana Celebrities",
-   "url": "https://www.ghanacelebrities.com/feed/",
-   "ok": false,
-   "count": 0,
-   "error": "HTTPError: HTTP Error 500: Internal Server Error"
-  },
-  {
-   "name": "GhGossip",
-   "url": "https://www.ghgossip.com/feed/",
+   "name": "MyJoyOnline",
+   "url": "https://www.myjoyonline.com/feed/",
    "ok": true,
    "count": 0
   },
   {
-   "name": "Ghana Music",
-   "url": "https://www.ghanamusic.com/feed/",
-   "ok": false,
-   "count": 0,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
-  },
-  {
-   "name": "Ameyaw Debrah",
-   "url": "https://ameyawdebrah.com/feed/",
-   "ok": false,
-   "count": 0,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
-  },
-  {
-   "name": "Modern Ghana",
-   "url": "https://www.modernghana.com/rss/entertainment.xml",
+   "name": "Citi Newsroom",
+   "url": "https://citinewsroom.com/category/showbiz/feed/",
    "ok": true,
    "count": 0
-  },
-  {
-   "name": "Graphic Showbiz",
-   "url": "https://www.graphic.com.gh/showbiz.feed?type=rss",
-   "ok": false,
-   "count": 0,
-   "error": "HTTPError: HTTP Error 404: Not Found"
-  },
-  {
-   "name": "Peace FM Online",
-   "url": "https://www.peacefmonline.com/pages/showbiz/rss.xml",
-   "ok": false,
-   "count": 0,
-   "error": "HTTPError: HTTP Error 404: Not Found"
-  },
-  {
-   "name": "Kuulpeeps",
-   "url": "https://kuulpeeps.com/feed/",
-   "ok": false,
-   "count": 0,
-   "error": "HTTPError: HTTP Error 522: <none>"
-  },
-  {
-   "name": "Ghana News Agency",
-   "url": "https://gna.org.gh/category/entertainment/feed/",
-   "ok": true,
-   "count": 1
-  },
-  {
-   "name": "The Ghana Report",
-   "url": "https://www.theghanareport.com/category/entertainment/feed/",
-   "ok": true,
-   "count": 10
   }
  ],
  "channels": [
@@ -302,9 +235,10 @@
   {
    "name": "Diana Hamilton",
    "handle": "",
-   "ok": false,
-   "count": 0,
-   "error": "ValueError: channel not found by handle or search"
+   "ok": true,
+   "count": 2,
+   "channelTitle": "Diana Hamilton Official",
+   "via": "search"
   },
   {
    "name": "Sista Afia",
@@ -352,14 +286,6 @@
    "ok": true,
    "count": 1,
    "channelTitle": "DBlackMuzik",
-   "via": "search"
-  },
-  {
-   "name": "Joey B",
-   "handle": "",
-   "ok": true,
-   "count": 0,
-   "channelTitle": "joeybtoonz",
    "via": "search"
   },
   {
@@ -547,14 +473,6 @@
    "via": "search"
   },
   {
-   "name": "Efia Odo",
-   "handle": "",
-   "ok": true,
-   "count": 0,
-   "channelTitle": "UTV Ghana Online",
-   "via": "search"
-  },
-  {
    "name": "Quamina MP",
    "handle": "",
    "ok": true,
@@ -692,9 +610,10 @@
   {
    "name": "Maccasio",
    "handle": "",
-   "ok": false,
-   "count": 0,
-   "error": "ValueError: channel not found by handle or search"
+   "ok": true,
+   "count": 3,
+   "channelTitle": "Maccasio Music",
+   "via": "search"
   },
   {
    "name": "Epixode",
@@ -726,14 +645,6 @@
    "ok": true,
    "count": 0,
    "channelTitle": "Kwame Yogot Music",
-   "via": "search"
-  },
-  {
-   "name": "Kofi Jamar",
-   "handle": "",
-   "ok": true,
-   "count": 0,
-   "channelTitle": "AKATAFOC VLOGS AND BTS",
    "via": "search"
   },
   {
@@ -774,14 +685,6 @@
    "ok": true,
    "count": 1,
    "channelTitle": "Lali X Lola",
-   "via": "search"
-  },
-  {
-   "name": "DSL",
-   "handle": "",
-   "ok": true,
-   "count": 0,
-   "channelTitle": "DSL",
    "via": "search"
   },
   {
