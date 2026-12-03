@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T17:50:03Z",
+ "updated": "2026-12-03T19:21:55Z",
  "feeds": [
   {
    "name": "Adomonline",
@@ -29,7 +29,7 @@
    "name": "Yen.com.gh",
    "url": "https://yen.com.gh/rss/all.rss",
    "ok": true,
-   "count": 3
+   "count": 2
   },
   {
    "name": "ZionFelix",
@@ -41,14 +41,13 @@
    "name": "GhPage",
    "url": "https://www.ghpage.com/feed/",
    "ok": true,
-   "count": 0
+   "count": 1
   },
   {
    "name": "News Ghana",
    "url": "https://newsghana.com.gh/category/entertainment/feed/",
-   "ok": false,
-   "count": 0,
-   "error": "TimeoutError: The read operation timed out"
+   "ok": true,
+   "count": 15
   },
   {
    "name": "MyJoyOnline",
@@ -571,9 +570,10 @@
   {
    "name": "Joyce Blessing",
    "handle": "",
-   "ok": false,
-   "count": 0,
-   "error": "ValueError: channel not found by handle or search"
+   "ok": true,
+   "count": 3,
+   "channelTitle": "Joyce Blessing",
+   "via": "search"
   },
   {
    "name": "Kwaw Kese",
