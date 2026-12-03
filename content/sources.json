@@ -1,8 +1,38 @@
 [
  {
+  "name": "Adomonline",
+  "url": "https://www.adomonline.com/category/entertainment/feed/"
+ },
+ {
+  "name": "3News",
+  "url": "https://3news.com/showbiz/feed/"
+ },
+ {
+  "name": "The Ghana Report",
+  "url": "https://www.theghanareport.com/category/entertainment/feed/"
+ },
+ {
+  "name": "Ghana News Agency",
+  "url": "https://gna.org.gh/category/entertainment/feed/"
+ },
+ {
   "name": "Yen.com.gh",
   "url": "https://yen.com.gh/rss/all.rss",
   "filter": true
+ },
+ {
+  "name": "ZionFelix",
+  "url": "https://www.zionfelix.net/feed/",
+  "filter": true
+ },
+ {
+  "name": "GhPage",
+  "url": "https://www.ghpage.com/feed/",
+  "filter": true
+ },
+ {
+  "name": "News Ghana",
+  "url": "https://newsghana.com.gh/category/entertainment/feed/"
  },
  {
   "name": "MyJoyOnline",
@@ -10,75 +40,7 @@
   "filter": true
  },
  {
-  "name": "Adomonline",
-  "url": "https://www.adomonline.com/category/entertainment/feed/"
- },
- {
   "name": "Citi Newsroom",
   "url": "https://citinewsroom.com/category/showbiz/feed/"
- },
- {
-  "name": "GhanaWeb",
-  "url": "https://www.ghanaweb.com/GhanaHomePage/entertainment/rss.xml"
- },
- {
-  "name": "3News",
-  "url": "https://3news.com/showbiz/feed/"
- },
- {
-  "name": "News Ghana",
-  "url": "https://newsghana.com.gh/category/entertainment/feed/"
- },
- {
-  "name": "GhPage",
-  "url": "https://www.ghpage.com/feed/"
- },
- {
-  "name": "GhBase",
-  "url": "https://www.ghbase.com/feed/"
- },
- {
-  "name": "ZionFelix",
-  "url": "https://www.zionfelix.net/feed/"
- },
- {
-  "name": "Ghana Celebrities",
-  "url": "https://www.ghanacelebrities.com/feed/"
- },
- {
-  "name": "GhGossip",
-  "url": "https://www.ghgossip.com/feed/"
- },
- {
-  "name": "Ghana Music",
-  "url": "https://www.ghanamusic.com/feed/"
- },
- {
-  "name": "Ameyaw Debrah",
-  "url": "https://ameyawdebrah.com/feed/"
- },
- {
-  "name": "Modern Ghana",
-  "url": "https://www.modernghana.com/rss/entertainment.xml"
- },
- {
-  "name": "Graphic Showbiz",
-  "url": "https://www.graphic.com.gh/showbiz.feed?type=rss"
- },
- {
-  "name": "Peace FM Online",
-  "url": "https://www.peacefmonline.com/pages/showbiz/rss.xml"
- },
- {
-  "name": "Kuulpeeps",
-  "url": "https://kuulpeeps.com/feed/"
- },
- {
-  "name": "Ghana News Agency",
-  "url": "https://gna.org.gh/category/entertainment/feed/"
- },
- {
-  "name": "The Ghana Report",
-  "url": "https://www.theghanareport.com/category/entertainment/feed/"
  }
 ]

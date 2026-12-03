@@ -23,10 +23,10 @@ CONTENT = ROOT / "content"
 NOW = dt.datetime.now(dt.timezone.utc)
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 
-NEWS_MAX_ITEMS = 60
+NEWS_MAX_ITEMS = 80
 NEWS_MAX_AGE_DAYS = 14
 NEWS_PER_SOURCE = 15
-RELEASE_MAX_ITEMS = 60
+RELEASE_MAX_ITEMS = 200
 RELEASE_MAX_AGE_DAYS = 92
 
 INCLUDE = re.compile(r"official|audio|video|visuali[sz]er|lyric|\bft\b|feat\.?|\bprod\b|remix|\bep\b|album", re.I)
