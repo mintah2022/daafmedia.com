@@ -96,3 +96,25 @@ a.cover { text-decoration: none; }
 .links { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
 .rel .links a { margin-top: 0; font-size: 14px; overflow-wrap: anywhere; }
 .credit { margin: 28px 0 0; font-size: 14px; color: var(--muted); max-width: 60ch; }
+
+/* Opinion */
+.op-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 40px; align-items: start; }
+@media (max-width: 860px) { .op-grid { grid-template-columns: 1fr; } }
+.byline { font-weight: 600; color: var(--muted); font-size: 15px; }
+.write { background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 12px; padding: 22px; }
+.write h2 { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; margin: 0 0 6px; color: var(--maroon); }
+.write p { margin: 0 0 14px; }
+.write label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 5px; }
+.write .opt { font-weight: 400; color: var(--muted); }
+.write input, .write textarea { width: 100%; font: inherit; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.write textarea { resize: vertical; min-height: 160px; }
+.write input:focus-visible, .write textarea:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.count { font-size: 13px; color: var(--muted); margin: 6px 0 0 !important; font-variant-numeric: tabular-nums; }
+.form-msg { color: var(--maroon); font-weight: 600; min-height: 1.4em; margin: 8px 0 !important; }
+.send-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn { font: 600 15px var(--body); border-radius: 999px; padding: 11px 18px; border: 1.5px solid var(--maroon); background: transparent; color: var(--maroon); cursor: pointer; }
+.btn.primary { background: var(--maroon); color: var(--paper); }
+.send-social { flex-basis: 100%; margin: 4px 0 0 !important; font-size: 15px; }
+.send-social a { color: var(--maroon); font-weight: 600; }
+.rules { margin: 18px 0 0; padding: 14px 0 0 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.rules li { margin-bottom: 4px; }

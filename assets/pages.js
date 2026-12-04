@@ -46,6 +46,19 @@
     a.append(inner);
     return a;
   }
+  function opinion(item) {
+    var a = el("article", "story op");
+    var inner = el("div", "story-in");
+    var meta = el("div", "meta");
+    var t = el("time", "", when(item.date)); t.dateTime = item.date;
+    meta.append(t);
+    inner.append(meta, el("h2", "", item.title));
+    var by = (item.author || "Daff Online Radio FM") + (item.town ? ", " + item.town : "");
+    inner.append(el("p", "byline", "By " + by));
+    (item.body || []).forEach(function (p) { inner.append(el("p", "", p)); });
+    a.append(inner);
+    return a;
+  }
   function release(item) {
     var a = el("article", "rel");
     var cover = el(safeLink(item.link) ? "a" : "div", "cover");
@@ -70,12 +83,13 @@
       items = items.slice().sort(function (x, y) { return String(y.date).localeCompare(String(x.date)); });
       if (note && data.updated) note.textContent = "Updated " + when(data.updated).replace(/^./, function (c) { return c.toLowerCase(); }) + ". Refreshes every 2 hours.";
       if (!items.length) {
-        if (kind === "news") empty("No stories yet", "Entertainment news will appear here.");
+        if (kind === "opinions") empty("The first pieces are on the way", "Opinion pieces from the station and from listeners will appear here. Yours could be the first.");
+        else if (kind === "news") empty("No stories yet", "Entertainment news will appear here.");
         else empty("No releases listed yet", "New music from Ghanaian artists will appear here.");
         return;
       }
-      box.className = kind === "news" ? "stories" : "rels";
-      box.replaceChildren.apply(box, items.map(kind === "news" ? story : release));
+      box.className = kind === "rels" || kind === "releases" ? "rels" : "stories";
+      box.replaceChildren.apply(box, items.map(kind === "news" ? story : kind === "opinions" ? opinion : release));
     })
     .catch(function () { empty("This page could not load", "Check your connection and refresh the page."); });
 })();

@@ -336,6 +336,15 @@ h2 { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spac
 .sign img { display: block; width: 100%; max-width: 1120px; height: auto; margin: 0 auto; }
 
 /* Family band */
+.follow { background: var(--maroon); color: var(--paper); }
+.follow-in { padding-block: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
+.follow h2 { color: var(--paper); flex: 0 0 auto; }
+.follow ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.follow a { display: inline-flex; flex-direction: column; text-decoration: none; color: var(--paper); border: 1.5px solid rgba(255, 250, 240, 0.4); border-radius: 12px; padding: 9px 16px; line-height: 1.25; }
+.follow a:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.follow a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.follow b { font-family: var(--display); font-weight: 800; font-size: 17px; }
+.follow span { font-size: 13px; opacity: 0.85; }
 .family { background: var(--white); border-top: 1px solid var(--line); }
 .family-in { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; padding-block: 36px; }
 .family img { width: 190px; height: auto; flex: none; }
@@ -384,6 +393,7 @@ footer { background: var(--maroon-deep); color: var(--on-maroon-muted); font-siz
       <a href="./" aria-current="page">Listen</a>
       <a href="news">Entertainment news</a>
       <a href="releases">New releases</a>
+      <a href="opinion">Opinion</a>
     </nav>
     <div class="clock">
       <span class="pill" id="airPill"><span class="dot"></span><span id="airText">Music</span></span>
@@ -509,6 +519,19 @@ footer { background: var(--maroon-deep); color: var(--on-maroon-muted); font-siz
 
   <section class="sign">
     <img src="assets/radio-sign.jpg" alt="Illuminated sign reading Daff Online Radio FM" width="1280" height="630" loading="lazy">
+  </section>
+
+  <section class="follow" aria-labelledby="followHead">
+    <div class="wrap follow-in">
+      <h2 id="followHead">Follow Bra Daff</h2>
+      <ul>
+        <li><a href="https://www.tiktok.com/@daffmedia" target="_blank" rel="noopener"><b>TikTok</b><span>@daffmedia</span></a></li>
+        <li><a href="https://www.instagram.com/brahdaff" target="_blank" rel="noopener"><b>Instagram</b><span>@brahdaff</span></a></li>
+        <li><a href="https://www.facebook.com/brahdaff" target="_blank" rel="noopener"><b>Facebook</b><span>@brahdaff</span></a></li>
+        <li><a href="https://www.youtube.com/@dafftvgh" target="_blank" rel="noopener"><b>YouTube</b><span>@dafftvgh</span></a></li>
+        <li><a href="https://x.com/Daff_BLOGGER1" target="_blank" rel="noopener"><b>X</b><span>@Daff_BLOGGER1</span></a></li>
+      </ul>
+    </div>
   </section>
 
   <section class="family">

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opinion | Daff Online Radio FM</title>
+<meta name="description" content="Opinion pieces from Daff Online Radio FM and its listeners. Read them, and send in your own.">
+<meta name="theme-color" content="#790627">
+<link rel="icon" type="image/png" href="assets/icon-180.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Daff Radio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body>
+<header class="mast">
+  <div class="wrap top">
+    <a class="brand-lock" href="./">
+      <img src="assets/logo-mark.png" alt="Daff Multimedia logo" width="400" height="210">
+      <div class="brand" id="brand">Daff Online Radio FM</div>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="./">Listen</a>
+      <a href="news">Entertainment news</a>
+      <a href="releases">New releases</a>
+      <a href="opinion" aria-current="page">Opinion</a>
+    </nav>
+    <a class="listen" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Listen live</a>
+  </div>
+</header>
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Opinion</h1>
+      <p>Views on music, showbiz and life in Ghana, from the station and from you.</p>
+    </div>
+  </section>
+  <section class="wrap content op-grid">
+    <div>
+      <div id="list" data-kind="opinions"></div>
+    </div>
+    <aside class="write" aria-labelledby="writeHead">
+      <h2 id="writeHead">Have your say</h2>
+      <p>Write your piece here and send it to the studio. We read every one and publish the best on this page.</p>
+      <form id="opForm" novalidate>
+        <label for="opName">Your name</label>
+        <input id="opName" name="name" type="text" autocomplete="name" maxlength="60" required>
+        <label for="opTown">Town or city <span class="opt">(optional)</span></label>
+        <input id="opTown" name="town" type="text" maxlength="60">
+        <label for="opTitle">Title of your piece</label>
+        <input id="opTitle" name="title" type="text" maxlength="100" required>
+        <label for="opText">Your opinion</label>
+        <textarea id="opText" name="text" rows="9" maxlength="3000" required></textarea>
+        <p class="count" id="opCount">0 of 3000 characters</p>
+        <p class="form-msg" id="opMsg" role="status"></p>
+        <div class="send-row" id="opSend"></div>
+      </form>
+      <ul class="rules">
+        <li>Use your real name. No insults, hate or false claims about people.</li>
+        <li>We may shorten or correct a piece before it goes up.</li>
+        <li>Opinions belong to their writers, not to Daff Online Radio FM.</li>
+      </ul>
+    </aside>
+  </section>
+</main>
+<footer>
+  <div class="wrap">Daff Online Radio FM. The rhythm of your life.</div>
+</footer>
+<script src="assets/pages.js"></script>
+<script src="assets/opinion.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
