@@ -1,6 +1,33 @@
 {
- "updated": "2026-12-03T19:21:55Z",
+ "updated": "2026-12-04T09:42:43Z",
  "items": [
+  {
+   "date": "2026-12-04T09:27:08Z",
+   "artist": "Kuami Eugene",
+   "title": "Kuami Eugene & AlorG (Music Video)",
+   "type": "Video",
+   "link": "https://www.youtube.com/watch?v=f2yZvIaLr0o",
+   "cover": "https://i.ytimg.com/vi/f2yZvIaLr0o/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCX3YsgO93ZVeMeJ2FTA-l2g"
+  },
+  {
+   "date": "2026-12-04T00:00:32Z",
+   "artist": "Lali X Lola",
+   "title": "Lali X Lola - Personal Person ft Rappidd (Official Audio)",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=RzzNPlkyHVY",
+   "cover": "https://i.ytimg.com/vi/RzzNPlkyHVY/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCLDXRlBMfbSRPHledvCD9sg"
+  },
+  {
+   "date": "2026-12-04T00:00:03Z",
+   "artist": "Strongman",
+   "title": "Strongman - Sei Nkoaa feat Ypee [Audio Slide]",
+   "type": "Audio",
+   "link": "https://www.youtube.com/watch?v=dBctXV0P43M",
+   "cover": "https://i.ytimg.com/vi/dBctXV0P43M/hqdefault.jpg",
+   "channelUrl": "https://www.youtube.com/channel/UCi9Q7BqojVxhBwKieP1pZww"
+  },
   {
    "date": "2026-12-03T09:00:10Z",
    "artist": "Amerado",
