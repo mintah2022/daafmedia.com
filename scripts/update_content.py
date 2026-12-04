@@ -284,10 +284,51 @@ def update_releases(status):
         save("releases.json", {"updated": iso(NOW), "items": items[:RELEASE_MAX_ITEMS]})
 
 
+STATION_HANDLE = "dafftvgh"   # Daff's own YouTube channel, shown on the home page
+
+
+def update_station(status):
+    """Latest videos from the station's own YouTube channel. Resolved by handle only, never by search."""
+    entry = {"handle": STATION_HANDLE, "ok": False, "count": 0}
+    try:
+        old = load("station.json", {})
+        cid, title = old.get("channelId"), old.get("channelTitle", "")
+        if not cid:
+            page = fetch("https://www.youtube.com/@" + STATION_HANDLE).decode("utf-8", "replace")
+            m = (re.search(r'"externalId":"(UC[\w-]{22})"', page)
+                 or re.search(r'channel_id=(UC[\w-]{22})', page)
+                 or re.search(r'youtube\.com/channel/(UC[\w-]{22})', page))
+            if not m:
+                raise ValueError("channel id not found on the handle page")
+            cid = m.group(1)
+            t = re.search(r'<meta property="og:title" content="([^"]*)"', page)
+            title = html.unescape(t.group(1)) if t else ""
+        root = ET.fromstring(fetch("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid))
+        videos = []
+        for node in root.iter():
+            if local(node.tag) != "entry":
+                continue
+            vid = child_text(node, "videoId")
+            name = clean(child_text(node, "title"))
+            when = parse_date(child_text(node, "published"))
+            if vid and name and when:
+                videos.append({"date": iso(when), "title": name,
+                               "link": "https://www.youtube.com/watch?v=" + vid,
+                               "cover": "https://i.ytimg.com/vi/" + vid + "/hqdefault.jpg"})
+        videos.sort(key=lambda x: x["date"], reverse=True)
+        save("station.json", {"channelId": cid, "channelTitle": title,
+                              "channelUrl": "https://www.youtube.com/@" + STATION_HANDLE, "videos": videos[:6]})
+        entry.update(ok=True, count=len(videos), channelTitle=title)
+    except Exception as exc:
+        entry["error"] = f"{type(exc).__name__}: {exc}"[:200]
+    status["station"] = entry
+
+
 def main():
     status = {"updated": iso(NOW), "feeds": [], "channels": []}
     update_news(status)
     update_releases(status)
+    update_station(status)
     save("status.json", status)
     print(json.dumps(status, indent=1))
 
