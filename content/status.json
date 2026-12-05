@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T13:25:06Z",
+ "updated": "2026-12-05T21:55:41Z",
  "feeds": [
   {
    "name": "Adomonline",
@@ -29,7 +29,7 @@
    "name": "Yen.com.gh",
    "url": "https://yen.com.gh/rss/all.rss",
    "ok": true,
-   "count": 6
+   "count": 5
   },
   {
    "name": "ZionFelix",
@@ -91,7 +91,7 @@
    "name": "Black Sherif",
    "handle": "",
    "ok": true,
-   "count": 11,
+   "count": 5,
    "channelTitle": "Black Sherif Music",
    "via": "search"
   },
