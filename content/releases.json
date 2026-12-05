@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T19:09:52Z",
+ "updated": "2026-12-05T02:28:32Z",
  "items": [
   {
    "date": "2026-12-04T09:27:08Z",
@@ -1332,33 +1332,6 @@
    "link": "https://www.youtube.com/watch?v=3P6VRccCfZE",
    "cover": "https://i.ytimg.com/vi/3P6VRccCfZE/hqdefault.jpg",
    "channelUrl": "https://www.youtube.com/channel/UCGC-zsPsnhdST9qk77vXiEw"
-  },
-  {
-   "date": "2026-09-04T00:11:02Z",
-   "artist": "Kofi Mole",
-   "title": "Kofi Mole - Asew Ft Sefa",
-   "type": "Release",
-   "link": "https://www.youtube.com/watch?v=kJmIMNerwEw",
-   "cover": "https://i.ytimg.com/vi/kJmIMNerwEw/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UCq-MqCuPQoU-HxKDiHuT3Rg"
-  },
-  {
-   "date": "2026-09-04T00:10:35Z",
-   "artist": "Kofi Mole",
-   "title": "Kofi Mole x Quamina MP - Wayedew (Official Audio)",
-   "type": "Audio",
-   "link": "https://www.youtube.com/watch?v=tce-PLKTQQE",
-   "cover": "https://i.ytimg.com/vi/tce-PLKTQQE/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UCq-MqCuPQoU-HxKDiHuT3Rg"
-  },
-  {
-   "date": "2026-09-04T00:10:18Z",
-   "artist": "Kofi Mole",
-   "title": "Kofi Mole - Balotelli (Supa) Official Audio",
-   "type": "Audio",
-   "link": "https://www.youtube.com/watch?v=bLetbO77KjY",
-   "cover": "https://i.ytimg.com/vi/bLetbO77KjY/hqdefault.jpg",
-   "channelUrl": "https://www.youtube.com/channel/UCq-MqCuPQoU-HxKDiHuT3Rg"
   }
  ]
 }
