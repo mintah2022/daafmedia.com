@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T03:17:29Z",
+ "updated": "2026-12-06T13:35:17Z",
  "feeds": [
   {
    "name": "Adomonline",
@@ -29,7 +29,7 @@
    "name": "Yen.com.gh",
    "url": "https://yen.com.gh/rss/all.rss",
    "ok": true,
-   "count": 5
+   "count": 4
   },
   {
    "name": "ZionFelix",
@@ -147,7 +147,7 @@
    "name": "Wendy Shay",
    "handle": "wendyshayofficial",
    "ok": true,
-   "count": 1,
+   "count": 0,
    "channelTitle": "Wendy Shay",
    "via": "handle"
   },
