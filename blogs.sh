@@ -11,7 +11,7 @@ NET=blogs_net
 [ "$(id -u)" = "0" ] || { echo "Run this as root."; exit 1; }
 command -v docker >/dev/null || { echo "Docker is not installed on this server."; exit 1; }
 
-rand() { tr -dc 'A-Za-z0-9' </dev/urandom | head -c 28; }
+rand() { head -c 96 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | cut -c1-28; }
 
 base() {
   mkdir -p "$ROOT/sites" "$ROOT/caddy/sites" "$ROOT/db"
