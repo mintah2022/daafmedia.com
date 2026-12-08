@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T05:05:17Z",
+ "updated": "2026-12-08T18:35:55Z",
  "feeds": [
   {
    "name": "Adomonline",
@@ -29,7 +29,7 @@
    "name": "Yen.com.gh",
    "url": "https://yen.com.gh/rss/all.rss",
    "ok": true,
-   "count": 4
+   "count": 2
   },
   {
    "name": "ZionFelix",
@@ -41,7 +41,7 @@
    "name": "GhPage",
    "url": "https://www.ghpage.com/feed/",
    "ok": true,
-   "count": 5
+   "count": 6
   },
   {
    "name": "News Ghana",
@@ -53,7 +53,7 @@
    "name": "MyJoyOnline",
    "url": "https://www.myjoyonline.com/feed/",
    "ok": true,
-   "count": 5
+   "count": 6
   },
   {
    "name": "Citi Newsroom",
