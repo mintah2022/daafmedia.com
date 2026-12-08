@@ -4,6 +4,10 @@
 #
 #   bash blogs.sh add <short-name> <domain>     e.g.  bash blogs.sh add demo blogs.daffmedia.com
 #   bash blogs.sh list
+#   bash blogs.sh domain <short-name> <new-domain> [moved-to]
+#        moves a site to a new address. "moved-to" is where the site that used to
+#        live at the new address has gone, so its old links and phone app keep working.
+#        e.g.  bash blogs.sh domain demo daffmedia.com radio.daffmedia.com
 #   bash blogs.sh remove <short-name>           (stops the site; files and database are kept)
 set -euo pipefail
 ROOT=/opt/blogs
@@ -83,12 +87,68 @@ CADDY
   echo "Next: point $domain at this server through Cloudflare (proxied, port 8443), then open https://$domain to finish the WordPress setup."
 }
 
+domain() {
+  local slug="$1" new="$2" moved="${3:-}"
+  [ -f "$ROOT/sites/$slug.env" ] || { echo "There is no site called '$slug'."; exit 1; }
+  [[ "$new" =~ ^[a-z0-9.-]+\.[a-z]{2,}$ ]] || { echo "That does not look like a domain name."; exit 1; }
+  [ -z "$moved" ] || [[ "$moved" =~ ^[a-z0-9.-]+\.[a-z]{2,}$ ]] || { echo "The moved-to address does not look like a domain name."; exit 1; }
+  base
+  local old; old="$(grep '^DOMAIN=' "$ROOT/sites/$slug.env" | cut -d= -f2)"
+  [ "$old" != "$new" ] || { echo "'$slug' is already at $new."; exit 0; }
+  wpcli() { docker run --rm --user 33:33 --volumes-from "wp_$slug" --network "$NET" --env-file "$ROOT/sites/$slug.env" wordpress:cli wp "$@"; }
+  echo "Updating addresses inside WordPress..."
+  if [ -n "$moved" ]; then
+    wpcli search-replace "https://$new" "https://$moved" --all-tables --skip-columns=guid --quiet || echo "Note: could not rewrite links to the old $new site."
+  fi
+  wpcli search-replace "$old" "$new" --all-tables --skip-columns=guid --quiet || echo "Note: the full link rewrite did not run; setting the main address only."
+  local dbname; dbname="$(grep '^WORDPRESS_DB_NAME=' "$ROOT/sites/$slug.env" | cut -d= -f2)"
+  docker exec blogs_db mariadb -uroot -p"$MARIADB_ROOT_PASSWORD" "$dbname" -e \
+    "UPDATE wp_options SET option_value='https://$new' WHERE option_name IN ('siteurl','home');"
+  {
+    echo "https://$new:8443, https://www.$new:8443 {"
+    echo "	tls internal"
+    echo "	encode gzip"
+    echo "	@www host www.$new"
+    echo "	redir @www https://$new{uri} permanent"
+    if [ -n "$moved" ]; then
+      echo "	@app query source=app"
+      echo "	redir @app https://$moved/"
+      echo "	@oldpages path /news /releases /opinion /news.html /releases.html /opinion.html"
+      echo "	redir @oldpages https://$moved{uri}"
+    fi
+    echo "	reverse_proxy wp_$slug:80"
+    echo "}"
+    echo "https://$old:8443 {"
+    echo "	tls internal"
+    echo "	redir https://$new{uri} permanent"
+    echo "}"
+  } > "$ROOT/caddy/sites/$slug.caddy"
+  if [ -n "$moved" ]; then
+    # Phones that installed the old site as an app keep a background helper for this address. This retires it.
+    cat > "$ROOT/sites/$slug/sw.js" <<'SW'
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(k => Promise.all(k.map(n => caches.delete(n))))
+    .then(() => self.registration.unregister())
+    .then(() => self.clients.matchAll({ type: "window" }))
+    .then(cs => cs.forEach(c => c.navigate(c.url))));
+});
+SW
+    chown 33:33 "$ROOT/sites/$slug/sw.js" 2>/dev/null || true
+  fi
+  sed -i "s/^DOMAIN=.*/DOMAIN=$new/" "$ROOT/sites/$slug.env"
+  docker exec blogs_caddy caddy reload --config /etc/caddy/Caddyfile >/dev/null 2>&1 || docker restart blogs_caddy >/dev/null
+  echo
+  echo "Site '$slug' now answers at $new (and www.$new). The old address $old forwards to it."
+}
+
 case "${1:-}" in
   add)    [ $# -eq 3 ] || { echo "Use: bash blogs.sh add <short-name> <domain>"; exit 1; }; add "$2" "$3" ;;
+  domain) [ $# -ge 3 ] && [ $# -le 4 ] || { echo "Use: bash blogs.sh domain <short-name> <new-domain> [moved-to]"; exit 1; }; domain "$2" "$3" "${4:-}" ;;
   list)   for f in "$ROOT"/sites/*.env; do [ -e "$f" ] || { echo "No sites yet."; break; }; s="$(basename "$f" .env)"; echo "$s  $(grep '^DOMAIN=' "$f" | cut -d= -f2)  $(docker inspect -f '{{.State.Status}}' "wp_$s" 2>/dev/null || echo missing)"; done ;;
   remove) [ $# -eq 2 ] || { echo "Use: bash blogs.sh remove <short-name>"; exit 1; }
           docker rm -f "wp_$2" >/dev/null 2>&1 || true; rm -f "$ROOT/caddy/sites/$2.caddy"
           docker exec blogs_caddy caddy reload --config /etc/caddy/Caddyfile >/dev/null 2>&1 || true
           echo "Stopped '$2'. Its files and database are kept in $ROOT." ;;
-  *)      sed -n 2,8p "$0" ;;
+  *)      sed -n 2,12p "$0" ;;
 esac
