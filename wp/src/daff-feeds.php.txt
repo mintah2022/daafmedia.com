@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Daff Feeds
  * Description: Brings in headlines from news sources and new videos from artists' YouTube channels as short posts that link back to the source. Manage sources under Settings, Daff Feeds.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: Daff Media
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -107,7 +107,7 @@ const DAFF_FEEDS_VIDEO_MAX_AGE  = 45;  // days: ignore older videos when importi
 const DAFF_FEEDS_NEWS_KEEP      = 30;  // days before an imported story is removed
 const DAFF_FEEDS_VIDEO_KEEP     = 120; // days before an imported video post is removed
 const DAFF_FEEDS_PER_SOURCE     = 3;   // new stories per source per run
-const DAFF_FEEDS_PER_RUN        = 48;  // new stories per run in total
+const DAFF_FEEDS_PER_RUN        = 60;  // new stories per run in total
 const DAFF_FEEDS_CHANNELS_RUN   = 16;  // channels checked per run
 const DAFF_FEEDS_SUMMARY_WORDS  = 32;
 
@@ -274,7 +274,12 @@ function daff_feeds_run() {
 			if ( daff_feeds_exists( $key ) ) { continue; }
 			$summary = daff_feeds_summary( $it['desc'] );
 			if ( 'sports' === $mode ) { $slugs = array( 'sports' ); $card = 'sports'; }
-			elseif ( 'news' === $mode ) { $slugs = array( 'general-news' ); $card = 'news'; }
+			elseif ( 'news' === $mode ) {
+				// A general feed: entertainment and sports stories still go to their own sections, everything else is General News.
+				if ( daff_feeds_is_entertainment( $it['title'], $it['link'], $it['cats'] ) ) { list( $slugs, $card ) = daff_feeds_classify( $it['title'], $summary, true ); }
+				elseif ( preg_match( '/sport|football|soccer/i', $it['link'] . ' ' . implode( ' ', $it['cats'] ) ) ) { $slugs = array( 'sports' ); $card = 'sports'; }
+				else { $slugs = array( 'general-news' ); $card = 'news'; }
+			}
 			else { list( $slugs, $card ) = daff_feeds_classify( $it['title'], $summary, true ); }
 			$content = ( '' !== $summary ? '<p>' . esc_html( $summary ) . '</p>' : '' )
 				. '<p class="daff-source">Source: ' . esc_html( $name ) . '. <a href="' . esc_url( $it['link'] ) . '" target="_blank" rel="nofollow noopener">Read the full story at ' . esc_html( $name ) . '</a>.</p>';
@@ -420,7 +425,7 @@ function daff_feeds_page() {
 	}
 	echo '<form method="post">';
 	wp_nonce_field( 'daff_feeds_save', 'daff_feeds_nonce' );
-	echo '<h2>News sources</h2><p>One per line: <code>Name | feed address | type</code>. Type is <code>all</code> (entertainment feed, sorted by topic), <code>filter</code> (general feed, entertainment stories only), <code>sports</code> (everything goes to Sports) or <code>news</code> (everything goes to General News).</p>';
+	echo '<h2>News sources</h2><p>One per line: <code>Name | feed address | type</code>. Type is <code>all</code> (entertainment feed, sorted by topic), <code>filter</code> (general feed, entertainment stories only), <code>sports</code> (everything goes to Sports) or <code>news</code> (a general feed: politics, business and other stories go to General News, while its entertainment and sports stories go to their own sections).</p>';
 	echo '<textarea name="daff_feeds_news" rows="12" class="large-text code">' . esc_textarea( (string) get_option( 'daff_feeds_news', '' ) ) . '</textarea>';
 	echo '<h2>Artist YouTube channels</h2><p>One per line: <code>Artist name | channel ID</code>. The channel ID starts with UC.</p>';
 	echo '<textarea name="daff_feeds_channels" rows="14" class="large-text code">' . esc_textarea( (string) get_option( 'daff_feeds_channels', '' ) ) . '</textarea>';
