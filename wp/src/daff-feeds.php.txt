@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Daff Feeds
  * Description: Brings in headlines from news sources and new videos from artists' YouTube channels as short posts that link back to the source. Manage sources under Settings, Daff Feeds.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Daff Media
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -107,7 +107,7 @@ const DAFF_FEEDS_VIDEO_MAX_AGE  = 45;  // days: ignore older videos when importi
 const DAFF_FEEDS_NEWS_KEEP      = 30;  // days before an imported story is removed
 const DAFF_FEEDS_VIDEO_KEEP     = 120; // days before an imported video post is removed
 const DAFF_FEEDS_PER_SOURCE     = 3;   // new stories per source per run
-const DAFF_FEEDS_PER_RUN        = 18;  // new stories per run in total
+const DAFF_FEEDS_PER_RUN        = 48;  // new stories per run in total
 const DAFF_FEEDS_CHANNELS_RUN   = 16;  // channels checked per run
 const DAFF_FEEDS_SUMMARY_WORDS  = 32;
 
@@ -261,7 +261,7 @@ function daff_feeds_run() {
 	$total = 0;
 	foreach ( daff_feeds_lines( 'daff_feeds_news' ) as $row ) {
 		if ( count( $row ) < 2 || ! wp_http_validate_url( $row[1] ) ) { continue; }
-		$name = $row[0]; $filter = isset( $row[2] ) && 'filter' === strtolower( $row[2] );
+		$name = $row[0]; $mode = isset( $row[2] ) ? strtolower( $row[2] ) : 'all'; $filter = 'filter' === $mode;
 		list( $xml, $err ) = daff_feeds_get( $row[1] );
 		if ( '' !== $err ) { $log['news'][ $name ] = $err; continue; }
 		$added = 0;
@@ -273,7 +273,9 @@ function daff_feeds_run() {
 			$key = md5( $it['link'] );
 			if ( daff_feeds_exists( $key ) ) { continue; }
 			$summary = daff_feeds_summary( $it['desc'] );
-			list( $slugs, $card ) = daff_feeds_classify( $it['title'], $summary, ! $filter || true === daff_feeds_is_entertainment( $it['title'], $it['link'], $it['cats'] ) );
+			if ( 'sports' === $mode ) { $slugs = array( 'sports' ); $card = 'sports'; }
+			elseif ( 'news' === $mode ) { $slugs = array( 'general-news' ); $card = 'news'; }
+			else { list( $slugs, $card ) = daff_feeds_classify( $it['title'], $summary, true ); }
 			$content = ( '' !== $summary ? '<p>' . esc_html( $summary ) . '</p>' : '' )
 				. '<p class="daff-source">Source: ' . esc_html( $name ) . '. <a href="' . esc_url( $it['link'] ) . '" target="_blank" rel="nofollow noopener">Read the full story at ' . esc_html( $name ) . '</a>.</p>';
 			$id = wp_insert_post( array(
@@ -358,6 +360,21 @@ function daff_feeds_run() {
 	delete_transient( 'daff_feeds_lock' );
 }
 
+/** Checks every news source without importing anything. */
+function daff_feeds_probe() {
+	$out = array();
+	foreach ( daff_feeds_lines( 'daff_feeds_news' ) as $row ) {
+		if ( count( $row ) < 2 ) { continue; }
+		list( $xml, $err ) = daff_feeds_get( $row[1] );
+		if ( '' !== $err ) { $out[ $row[0] ] = 'FAILED: ' . $err; continue; }
+		$items = daff_feeds_parse( $xml );
+		$fresh = 0;
+		foreach ( $items as $it ) { if ( $it['time'] > time() - DAFF_FEEDS_NEWS_MAX_AGE * DAY_IN_SECONDS ) { $fresh++; } }
+		$out[ $row[0] ] = count( $items ) ? count( $items ) . ' stories, ' . $fresh . ' recent' : 'FAILED: not a readable feed';
+	}
+	return $out;
+}
+
 /* ---------- the station's own posts lead the front page ---------- */
 add_action( 'transition_post_status', function ( $new, $old, $post ) {
 	if ( 'publish' !== $new || 'publish' === $old || 'post' !== $post->post_type ) { return; }
@@ -386,6 +403,7 @@ function daff_feeds_page() {
 		if ( isset( $_POST['daff_feeds_channels'] ) ) { update_option( 'daff_feeds_channels', sanitize_textarea_field( wp_unslash( $_POST['daff_feeds_channels'] ) ), false ); }
 		$msg = 'Saved.';
 		if ( isset( $_POST['daff_feeds_run_now'] ) ) { delete_transient( 'daff_feeds_lock' ); daff_feeds_run(); $msg = 'Saved, and checked the sources just now.'; }
+		if ( isset( $_POST['daff_feeds_probe'] ) ) { $probe = daff_feeds_probe(); $msg = 'Saved. Test results are below. Nothing was imported.'; }
 	}
 	$log  = get_option( 'daff_feeds_log', array() );
 	$next = wp_next_scheduled( 'daff_feeds_run' );
@@ -397,11 +415,14 @@ function daff_feeds_page() {
 		if ( $next ) { echo ' <strong>Next:</strong> ' . esc_html( wp_date( 'j F Y, H:i', (int) $next ) ) . '.'; }
 		echo '</p><details><summary>What each source gave</summary><pre style="background:#fff;padding:10px;max-height:260px;overflow:auto">' . esc_html( wp_json_encode( array( 'news' => $log['news'], 'videos' => $log['videos'] ), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre></details>';
 	}
+	if ( ! empty( $probe ) ) {
+		echo '<h2>Source test</h2><pre id="daff-probe" style="background:#fff;padding:10px;max-height:320px;overflow:auto">' . esc_html( wp_json_encode( $probe, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ) . '</pre>';
+	}
 	echo '<form method="post">';
 	wp_nonce_field( 'daff_feeds_save', 'daff_feeds_nonce' );
-	echo '<h2>News sources</h2><p>One per line: <code>Name | feed address | all</code> or <code>filter</code>. Use <code>filter</code> for general news feeds, so only entertainment stories come in.</p>';
+	echo '<h2>News sources</h2><p>One per line: <code>Name | feed address | type</code>. Type is <code>all</code> (entertainment feed, sorted by topic), <code>filter</code> (general feed, entertainment stories only), <code>sports</code> (everything goes to Sports) or <code>news</code> (everything goes to General News).</p>';
 	echo '<textarea name="daff_feeds_news" rows="12" class="large-text code">' . esc_textarea( (string) get_option( 'daff_feeds_news', '' ) ) . '</textarea>';
 	echo '<h2>Artist YouTube channels</h2><p>One per line: <code>Artist name | channel ID</code>. The channel ID starts with UC.</p>';
 	echo '<textarea name="daff_feeds_channels" rows="14" class="large-text code">' . esc_textarea( (string) get_option( 'daff_feeds_channels', '' ) ) . '</textarea>';
-	echo '<p><button class="button button-primary" type="submit">Save</button> <button class="button" type="submit" name="daff_feeds_run_now" value="1">Save and check sources now</button></p></form></div>';
+	echo '<p><button class="button button-primary" type="submit">Save</button> <button class="button" type="submit" name="daff_feeds_run_now" value="1">Save and check sources now</button> <button class="button" type="submit" name="daff_feeds_probe" value="1">Save and test sources (no import)</button></p></form></div>';
 }
