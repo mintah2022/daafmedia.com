@@ -1,0 +1,407 @@
+<?php
+/**
+ * Plugin Name: Daff Feeds
+ * Description: Brings in headlines from news sources and new videos from artists' YouTube channels as short posts that link back to the source. Manage sources under Settings, Daff Feeds.
+ * Version: 1.0.0
+ * Author: Daff Media
+ */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+const DAFF_FEEDS_NEWS_DEFAULT = <<<'TXT'
+Adomonline | https://www.adomonline.com/category/entertainment/feed/ | all
+3News | https://3news.com/showbiz/feed/ | all
+The Ghana Report | https://www.theghanareport.com/category/entertainment/feed/ | all
+Ghana News Agency | https://gna.org.gh/category/entertainment/feed/ | all
+Yen.com.gh | https://yen.com.gh/rss/all.rss | filter
+ZionFelix | https://www.zionfelix.net/feed/ | filter
+GhPage | https://www.ghpage.com/feed/ | filter
+News Ghana | https://newsghana.com.gh/category/entertainment/feed/ | all
+MyJoyOnline | https://www.myjoyonline.com/feed/ | filter
+Citi Newsroom | https://citinewsroom.com/category/showbiz/feed/ | all
+TXT;
+const DAFF_FEEDS_CHANNELS_DEFAULT = <<<'TXT'
+Shatta Wale | UCb5XPdFG5KC05hy4mv0zi_A
+Sarkodie | UC3lnDRwdK-CD2xjO-16zmmg
+Stonebwoy | UCyY3qjWb8vgKyUov8iJwXyg
+Black Sherif | UCKfrbVDBEq-wcYC4rUzEosA
+King Promise | UCoYzjVDfp5GPyeP8Vx818RQ
+KiDi | UCh3Kj3ckrz1VtSGWXue9t7g
+Kuami Eugene | UCX3YsgO93ZVeMeJ2FTA-l2g
+Medikal | UC71G4bTa62VAykgkMUSaY5w
+Gyakie | UCUgQUTanwUfI6yfg9N6u0lQ
+Camidoh | UCp92UWhVaZO2mCBz0xMyOhA
+Wendy Shay | UCOXLxIYBBeRfWzBhbV-2iyw
+Kwesi Arthur | UC1CwoVYDeQys8_cgIF6XoMQ
+Amaarae | UCgR8pTYygUcELAwgU_Je9ew
+R2Bees | UCQD3KNN381qdqI5NsJalbXA
+Mr Drew | UCDnueFNMS7nrrmRB-5Z3e8A
+Lasmid | UC_Hf6Y-j6px_S7pngHcND0Q
+Kofi Kinaata | UCCWbYx5uFpAeI_Angc92mmA
+Fameye | UC23_0M5qfMgeljI65iffVmQ
+Olivetheboy | UCiohOSt4-ePp3fbzYTSwMqg
+King Paluta | UCWfrCDuxY_YI8EhSotZ8uyA
+Joe Mettle | UCEwvM8_QdsFIioyVIiGq01Q
+Sista Afia | UCGC-zsPsnhdST9qk77vXiEw
+Darkovibes | UCd5Sjl8xWqouHPFkkM3d1Ww
+Kelvyn Boy | UC8DpPYqNnPwi6cIvIzivawg
+Larruso | UC0kH1ZC2LzwBaPuEdae6xAA
+Samini | UCdzOIVN-V0JP0DTzsTlIoHQ
+D-Black | UC-GTEhbX5U0R6zJIfxMy4Wg
+M.anifest | UCTK68Kf8-YbRhYGrfBhODGg
+Strongman | UCi9Q7BqojVxhBwKieP1pZww
+Amerado | UCgaqWGHoqDOGhii7C9jOqFw
+Yaw Tog | UCGGvRlkxX6Ii8wC2fqNmsag
+Kofi Mole | UCq-MqCuPQoU-HxKDiHuT3Rg
+Adina | UCFPHp8QkZQDXvTmEzzYpI4Q
+MzVee | UCTZjwq46q_7hSVyyCMAoVjg
+Moliy | UC4F7jajuvvz5qoe-GjtHVDA
+Kweku Flick | UCSTpVOtf-QxLjuKpEFF6TAw
+Efya | UCojlZGfRwah15hinY6f-FNw
+Akwaboah | UCuYFI7mEqu6FjqeHKqytPSQ
+Okyeame Kwame | UCuM9J3qrdcvkIAEx0wx5kWQ
+Piesie Esther | UCli_QDorO9szrEomXPNko3A
+Empress Gifty | UC-0oIb_MwVT0GyHv3f6x7_A
+Kojo Blak | UCFifpZudYUgMHWdTlAf4zLQ
+Beeztrap KOTM | UCpeNDPMAqUFXA7TwfOwRChw
+Jay Bahd | UCFjRPpylNNToqoFDCRoEjfQ
+O'Kenneth | UCFajYzAk28H4PqXl92xHnVA
+Lyrical Joe | UCxbuyOC_i8LLfHCHC7tp45Q
+Edem | UCXwdOmMKtY9-NXjDq-yqxYg
+E.L | UCKqVJS12QT9UhcLcj18ObvQ
+Cina Soul | UCXtYuNM0n_Z39mhBGI1e7Qg
+Sefa | UC0Y3_FvA77tQYiq1FIAxtUw
+Quamina MP | UCPciwYxc20R_1_VmObEbRmQ
+Bosom P-Yung | UCl_yfL91BR78cYTwDTLvj-Q
+Oseikrom Sikanii | UC49w_IFXpTnsHhZ7wDm70iQ
+Kwabena Kwabena | UCwg6tQNM24zSzKSw_-M6WcQ
+Daddy Lumba | UC_UNmiSj4lexMYtQhQJuaaQ
+Kojo Antwi | UCGXpD5uhV2Kx78q60sx7C2Q
+Ofori Amponsah | UCHg0_PnaFGxWQLKITvPe17Q
+Bisa Kdei | UC-ZsLhlymrpHnTH_yryjTmg
+Nacee | UCrVzxqPtFGfGO6RJHQOohQg
+Celestine Donkor | UCmRV-pF40m18-woT29fmzNQ
+MOGmusic | UCjDCQoQeJMtxYmOx-Mif6OQ
+Obaapa Christy | UCexePTWoEC19D3NDdVRlS8w
+Kwaw Kese | UCJS8U0SqR2fWIWftoMGzzBg
+Tinny | UCyPXXV-oNMF01uRt5NVa0lg
+Eno Barony | UC33Ms8P4EROhnBQpeVoXEdg
+Fancy Gadam | UCw7xQGZxhFIyHt17H-fNRlw
+Epixode | UCANtSMI9Vu7MxMD8nUicdWQ
+Ras Kuuku | UC6WTXyvxZ1hcVEszYzxn99g
+AratheJay | UC-Wj1QqH2BK6Z5f6mSjRhFQ
+Kwame Yogot | UC-mov1I3JgmAkVktYTn3nsw
+Ypee | UC7sdoFY0OsEI-bY-XwywW1A
+Titi Owusu | UCIMzWVm6dn3_ZBM_XtgYdew
+Gambo | UCq3RLK8LwfLsQ7JR24dBeAg
+Xlimkid | UC-iTudARYSzE7ROzK54aK1g
+Lali X Lola | UCLDXRlBMfbSRPHledvCD9sg
+Team Eternity Ghana | UCeygeE5xpyZScue9au7gGDA
+Kyei Mensah | UCeGx7WOyI8ByHJPgDEyiyBQ
+Diana Hamilton | UC7HM1dGmRQC9Nu7rQOEZbow
+Maccasio | UCX3BNGTj8dJsiwKidelh72A
+Joyce Blessing | UC_M7G5ahHJzMS-C6A1tI8XA
+TXT;
+
+const DAFF_FEEDS_NEWS_MAX_AGE   = 3;   // days: ignore older stories when importing
+const DAFF_FEEDS_VIDEO_MAX_AGE  = 45;  // days: ignore older videos when importing
+const DAFF_FEEDS_NEWS_KEEP      = 30;  // days before an imported story is removed
+const DAFF_FEEDS_VIDEO_KEEP     = 120; // days before an imported video post is removed
+const DAFF_FEEDS_PER_SOURCE     = 3;   // new stories per source per run
+const DAFF_FEEDS_PER_RUN        = 18;  // new stories per run in total
+const DAFF_FEEDS_CHANNELS_RUN   = 16;  // channels checked per run
+const DAFF_FEEDS_SUMMARY_WORDS  = 32;
+
+/* ---------- setup ---------- */
+register_activation_hook( __FILE__, 'daff_feeds_activate' );
+register_deactivation_hook( __FILE__, function () { wp_clear_scheduled_hook( 'daff_feeds_run' ); } );
+
+add_filter( 'cron_schedules', function ( $s ) {
+	$s['daff_two_hours'] = array( 'interval' => 2 * HOUR_IN_SECONDS, 'display' => 'Every 2 hours' );
+	return $s;
+} );
+
+function daff_feeds_activate() {
+	if ( false === get_option( 'daff_feeds_news' ) ) { add_option( 'daff_feeds_news', DAFF_FEEDS_NEWS_DEFAULT, '', false ); }
+	if ( false === get_option( 'daff_feeds_channels' ) ) { add_option( 'daff_feeds_channels', DAFF_FEEDS_CHANNELS_DEFAULT, '', false ); }
+	daff_feeds_author();
+	daff_feeds_term( 'top-stories', 'Top Stories' );
+	if ( ! wp_next_scheduled( 'daff_feeds_run' ) ) { wp_schedule_event( time() + 120, 'daff_two_hours', 'daff_feeds_run' ); }
+}
+add_action( 'init', function () {
+	if ( ! wp_next_scheduled( 'daff_feeds_run' ) ) { wp_schedule_event( time() + 300, 'daff_two_hours', 'daff_feeds_run' ); }
+} );
+add_action( 'daff_feeds_run', 'daff_feeds_run' );
+
+function daff_feeds_author() {
+	$u = get_user_by( 'login', 'newsdesk' );
+	if ( $u ) { return (int) $u->ID; }
+	$id = wp_insert_user( array(
+		'user_login'   => 'newsdesk',
+		'user_pass'    => wp_generate_password( 40, true, true ),
+		'user_email'   => 'newsdesk@' . wp_parse_url( home_url(), PHP_URL_HOST ),
+		'display_name' => 'Daff Media Newsdesk',
+		'role'         => 'author',
+	) );
+	return is_wp_error( $id ) ? 1 : (int) $id;
+}
+function daff_feeds_term( $slug, $name = '' ) {
+	$t = get_term_by( 'slug', $slug, 'category' );
+	if ( $t ) { return (int) $t->term_id; }
+	if ( '' === $name ) { return 0; }
+	$r = wp_insert_term( $name, 'category', array( 'slug' => $slug ) );
+	return is_wp_error( $r ) ? 0 : (int) $r['term_id'];
+}
+
+/* ---------- helpers ---------- */
+function daff_feeds_lines( $option ) {
+	$out = array();
+	foreach ( preg_split( '/\r?\n/', (string) get_option( $option, '' ) ) as $line ) {
+		$line = trim( $line );
+		if ( '' === $line || '#' === $line[0] ) { continue; }
+		$out[] = array_map( 'trim', explode( '|', $line ) );
+	}
+	return $out;
+}
+function daff_feeds_get( $url ) {
+	$r = wp_remote_get( $url, array(
+		'timeout'     => 12,
+		'redirection' => 3,
+		'user-agent'  => 'Mozilla/5.0 (compatible; DaffMediaFeeds/1.0; +' . home_url() . ')',
+		'headers'     => array( 'Accept' => 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' ),
+	) );
+	if ( is_wp_error( $r ) ) { return array( '', $r->get_error_message() ); }
+	$code = (int) wp_remote_retrieve_response_code( $r );
+	if ( 200 !== $code ) { return array( '', 'HTTP ' . $code ); }
+	return array( (string) wp_remote_retrieve_body( $r ), '' );
+}
+function daff_feeds_clean( $html ) {
+	$t = html_entity_decode( wp_strip_all_tags( (string) $html, true ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	$t = preg_replace( '/\s+/u', ' ', $t );
+	$t = preg_replace( '/\s*(The post .* appeared first on .*|Read more.*|\[&?#?8230;?\]|\[…\]|\[\.\.\.\])\s*$/iu', '', $t );
+	return trim( (string) $t );
+}
+function daff_feeds_summary( $text ) {
+	$words = preg_split( '/\s+/u', daff_feeds_clean( $text ), -1, PREG_SPLIT_NO_EMPTY );
+	if ( count( $words ) <= DAFF_FEEDS_SUMMARY_WORDS ) { return implode( ' ', $words ); }
+	return rtrim( implode( ' ', array_slice( $words, 0, DAFF_FEEDS_SUMMARY_WORDS ) ), " ,;:.-" ) . '…';
+}
+function daff_feeds_exists( $key ) {
+	$q = get_posts( array( 'post_type' => 'post', 'post_status' => 'any', 'meta_key' => '_daff_src', 'meta_value' => $key, 'fields' => 'ids', 'posts_per_page' => 1, 'no_found_rows' => true ) );
+	return ! empty( $q );
+}
+function daff_feeds_card( $key ) {
+	$map = get_transient( 'daff_feeds_cards' );
+	if ( ! is_array( $map ) ) {
+		$map = array();
+		foreach ( array( 'news', 'showbiz', 'music', 'sports' ) as $k ) {
+			$a = get_posts( array( 'post_type' => 'attachment', 'name' => 'daff-card-' . $k, 'posts_per_page' => 1, 'fields' => 'ids', 'post_status' => 'inherit' ) );
+			$map[ $k ] = $a ? (int) $a[0] : 0;
+		}
+		set_transient( 'daff_feeds_cards', $map, DAY_IN_SECONDS );
+	}
+	return isset( $map[ $key ] ) ? $map[ $key ] : 0;
+}
+
+/** Works out the section for a story. Returns array( category slugs, card key ). */
+function daff_feeds_classify( $title, $summary, $entertainment_source ) {
+	$t = ' ' . strtolower( $title . ' ' . $summary ) . ' ';
+	$sports  = '/\b(black stars|football|soccer|goal|league|fifa|afcon|caf\b|coach|striker|midfielder|defender|kotoko|hearts of oak|boxing|boxer|athlet|olympic|tennis|premier league|champions league|transfer|match|tournament)\b/';
+	$music   = '/\b(song|single|album|\bep\b|track|music video|drops|releases|released|mixtape|concert|tour|grammy|tgma|telecel ghana music|vgma|chart|billboard|streaming|spotify|boomplay|audiomack|rapper|singer|musician|highlife|hiplife|afrobeats?|gospel|dancehall|amapiano|producer|record label|studio)\b/';
+	$naija   = '/\b(nigeria|nigerian|naija|lagos|davido|wizkid|burna boy|tems|asake|rema|ayra starr|olamide|tiwa savage|kizz daniel|omah lay)\b/';
+	$showbiz = '/\b(actor|actress|movie|film|kumawood|nollywood|celebrity|celebrities|star\b|wedding|marriage|divorce|girlfriend|boyfriend|baby mama|fashion|model|comedian|skit|tiktok|influencer|socialite|award|red carpet|beauty|pageant|drama|feud|beef|viral|instagram|snapchat)\b/';
+	if ( preg_match( $sports, $t ) && ! preg_match( $music, $t ) ) { return array( array( 'sports' ), 'sports' ); }
+	if ( preg_match( $music, $t ) ) {
+		return array( array( 'music', preg_match( $naija, $t ) ? 'naija-music' : 'ghana-music' ), 'music' );
+	}
+	if ( preg_match( $showbiz, $t ) ) { return array( array( 'showbiz', 'celebrity-gossip' ), 'showbiz' ); }
+	return $entertainment_source ? array( array( 'showbiz' ), 'showbiz' ) : array( array( 'general-news' ), 'news' );
+}
+function daff_feeds_is_entertainment( $title, $link, $cats ) {
+	$hay = strtolower( $title . ' ' . $link . ' ' . implode( ' ', $cats ) );
+	return (bool) preg_match( '/entertain|showbiz|celebrit|music|movie|film|lifestyle|gossip|song|album|actor|actress|musician|rapper|singer|kumawood|nollywood/', $hay );
+}
+
+/* ---------- import ---------- */
+function daff_feeds_parse( $xml ) {
+	$items = array();
+	libxml_use_internal_errors( true );
+	$doc = simplexml_load_string( $xml, 'SimpleXMLElement', LIBXML_NOCDATA | LIBXML_NONET );
+	libxml_clear_errors();
+	if ( false === $doc ) { return $items; }
+	$nodes = isset( $doc->channel->item ) ? $doc->channel->item : ( isset( $doc->entry ) ? $doc->entry : array() );
+	foreach ( $nodes as $n ) {
+		$link = (string) $n->link;
+		if ( '' === $link && isset( $n->link['href'] ) ) { $link = (string) $n->link['href']; }
+		$date = (string) ( $n->pubDate ?: ( $n->published ?: $n->updated ) );
+		$desc = (string) ( $n->description ?: $n->summary );
+		$cats = array();
+		foreach ( $n->category as $c ) { $cats[] = (string) $c; }
+		$yt = $n->children( 'http://www.youtube.com/xml/schemas/2015' );
+		$items[] = array(
+			'title' => daff_feeds_clean( (string) $n->title ),
+			'link'  => trim( $link ),
+			'time'  => $date ? (int) strtotime( $date ) : 0,
+			'desc'  => $desc,
+			'cats'  => $cats,
+			'video' => isset( $yt->videoId ) ? (string) $yt->videoId : '',
+		);
+	}
+	return $items;
+}
+
+function daff_feeds_run() {
+	if ( get_transient( 'daff_feeds_lock' ) ) { return; }
+	set_transient( 'daff_feeds_lock', 1, 15 * MINUTE_IN_SECONDS );
+	if ( function_exists( 'set_time_limit' ) ) { @set_time_limit( 240 ); }
+	$author = daff_feeds_author();
+	$now    = time();
+	$log    = array( 'time' => $now, 'news' => array(), 'videos' => array(), 'added' => 0, 'removed' => 0 );
+
+	// News sources.
+	$total = 0;
+	foreach ( daff_feeds_lines( 'daff_feeds_news' ) as $row ) {
+		if ( count( $row ) < 2 || ! wp_http_validate_url( $row[1] ) ) { continue; }
+		$name = $row[0]; $filter = isset( $row[2] ) && 'filter' === strtolower( $row[2] );
+		list( $xml, $err ) = daff_feeds_get( $row[1] );
+		if ( '' !== $err ) { $log['news'][ $name ] = $err; continue; }
+		$added = 0;
+		foreach ( daff_feeds_parse( $xml ) as $it ) {
+			if ( $added >= DAFF_FEEDS_PER_SOURCE || $total >= DAFF_FEEDS_PER_RUN ) { break; }
+			if ( '' === $it['title'] || ! wp_http_validate_url( $it['link'] ) || ! $it['time'] ) { continue; }
+			if ( $it['time'] < $now - DAFF_FEEDS_NEWS_MAX_AGE * DAY_IN_SECONDS || $it['time'] > $now + HOUR_IN_SECONDS ) { continue; }
+			if ( $filter && ! daff_feeds_is_entertainment( $it['title'], $it['link'], $it['cats'] ) ) { continue; }
+			$key = md5( $it['link'] );
+			if ( daff_feeds_exists( $key ) ) { continue; }
+			$summary = daff_feeds_summary( $it['desc'] );
+			list( $slugs, $card ) = daff_feeds_classify( $it['title'], $summary, ! $filter || true === daff_feeds_is_entertainment( $it['title'], $it['link'], $it['cats'] ) );
+			$content = ( '' !== $summary ? '<p>' . esc_html( $summary ) . '</p>' : '' )
+				. '<p class="daff-source">Source: ' . esc_html( $name ) . '. <a href="' . esc_url( $it['link'] ) . '" target="_blank" rel="nofollow noopener">Read the full story at ' . esc_html( $name ) . '</a>.</p>';
+			$id = wp_insert_post( array(
+				'post_type' => 'post', 'post_status' => 'publish', 'post_author' => $author,
+				'post_title' => wp_slash( $it['title'] ), 'post_content' => wp_slash( $content ), 'post_excerpt' => wp_slash( $summary ),
+				'post_date_gmt' => gmdate( 'Y-m-d H:i:s', $it['time'] ), 'post_date' => get_date_from_gmt( gmdate( 'Y-m-d H:i:s', $it['time'] ) ),
+				'post_category' => array_filter( array_map( 'daff_feeds_term', $slugs ) ),
+				'comment_status' => 'closed', 'ping_status' => 'closed',
+			), true );
+			if ( is_wp_error( $id ) || ! $id ) { continue; }
+			update_post_meta( $id, '_daff_src', $key );
+			update_post_meta( $id, '_daff_auto', 'news' );
+			update_post_meta( $id, '_daff_source_name', $name );
+			update_post_meta( $id, '_daff_source_url', esc_url_raw( $it['link'] ) );
+			$thumb = daff_feeds_card( $card );
+			if ( $thumb ) { set_post_thumbnail( $id, $thumb ); }
+			$added++; $total++;
+		}
+		$log['news'][ $name ] = $added;
+	}
+
+	// Artist channels, a batch per run.
+	$channels = daff_feeds_lines( 'daff_feeds_channels' );
+	$count    = count( $channels );
+	if ( $count ) {
+		$start = (int) get_option( 'daff_feeds_cursor', 0 ) % $count;
+		$batch = min( DAFF_FEEDS_CHANNELS_RUN, $count );
+		$inc   = '/official|audio|video|visuali[sz]er|lyric|\bft\b|feat\.?|\bprod\b|remix|\bep\b|album| - | – /i';
+		$exc   = '/interview|vlog|behind the scenes|\bbts\b|live ?stream|reaction|trailer|teaser|episode|podcast|freestyle session|press conference|documentary|recap|highlights|announcement|#shorts/i';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		for ( $i = 0; $i < $batch; $i++ ) {
+			$row = $channels[ ( $start + $i ) % $count ];
+			if ( count( $row ) < 2 || ! preg_match( '/^UC[\w-]{22}$/', $row[1] ) ) { continue; }
+			list( $xml, $err ) = daff_feeds_get( 'https://www.youtube.com/feeds/videos.xml?channel_id=' . $row[1] );
+			if ( '' !== $err ) { $log['videos'][ $row[0] ] = $err; continue; }
+			$added = 0;
+			foreach ( daff_feeds_parse( $xml ) as $it ) {
+				if ( $added >= 2 ) { break; }
+				if ( '' === $it['video'] || ! preg_match( '/^[\w-]{6,20}$/', $it['video'] ) || '' === $it['title'] || ! $it['time'] ) { continue; }
+				if ( $it['time'] < $now - DAFF_FEEDS_VIDEO_MAX_AGE * DAY_IN_SECONDS ) { continue; }
+				if ( false !== strpos( $it['link'], '/shorts/' ) || preg_match( $exc, $it['title'] ) || ! preg_match( $inc, $it['title'] ) ) { continue; }
+				$key = md5( 'yt:' . $it['video'] );
+				if ( daff_feeds_exists( $key ) ) { continue; }
+				$url     = 'https://www.youtube.com/watch?v=' . $it['video'];
+				$content = "<!-- wp:embed {\"url\":\"$url\",\"type\":\"video\",\"providerNameSlug\":\"youtube\",\"responsive\":true} -->\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube\"><div class=\"wp-block-embed__wrapper\">\n$url\n</div></figure>\n<!-- /wp:embed -->\n"
+					. '<p class="daff-source">Official video from <a href="' . esc_url( 'https://www.youtube.com/channel/' . $row[1] ) . '" target="_blank" rel="nofollow noopener">' . esc_html( $row[0] ) . ' on YouTube</a>.</p>';
+				$id = wp_insert_post( array(
+					'post_type' => 'post', 'post_status' => 'publish', 'post_author' => $author,
+					'post_title' => wp_slash( $it['title'] ), 'post_content' => wp_slash( $content ), 'post_excerpt' => wp_slash( 'New from ' . $row[0] . '. Watch the official video.' ),
+					'post_date_gmt' => gmdate( 'Y-m-d H:i:s', $it['time'] ), 'post_date' => get_date_from_gmt( gmdate( 'Y-m-d H:i:s', $it['time'] ) ),
+					'post_category' => array_filter( array_map( 'daff_feeds_term', array( 'music-videos', 'ghana-music', 'music' ) ) ),
+					'comment_status' => 'closed', 'ping_status' => 'closed',
+				), true );
+				if ( is_wp_error( $id ) || ! $id ) { continue; }
+				update_post_meta( $id, '_daff_src', $key );
+				update_post_meta( $id, '_daff_auto', 'video' );
+				update_post_meta( $id, '_daff_source_name', $row[0] );
+				$img = media_sideload_image( 'https://i.ytimg.com/vi/' . $it['video'] . '/hqdefault.jpg', $id, $it['title'], 'id' );
+				if ( ! is_wp_error( $img ) ) { set_post_thumbnail( $id, (int) $img ); update_post_meta( (int) $img, '_daff_auto', 'thumb' ); }
+				$added++;
+			}
+			if ( $added ) { $log['videos'][ $row[0] ] = $added; $log['added'] += $added; }
+		}
+		update_option( 'daff_feeds_cursor', ( $start + $batch ) % $count, false );
+	}
+	$log['added'] += $total;
+
+	// Clear out old imported posts.
+	foreach ( array( 'news' => DAFF_FEEDS_NEWS_KEEP, 'video' => DAFF_FEEDS_VIDEO_KEEP ) as $kind => $days ) {
+		$old = get_posts( array( 'post_type' => 'post', 'post_status' => 'any', 'meta_key' => '_daff_auto', 'meta_value' => $kind, 'fields' => 'ids', 'posts_per_page' => 40, 'no_found_rows' => true,
+			'date_query' => array( array( 'before' => $days . ' days ago' ) ) ) );
+		foreach ( $old as $pid ) {
+			$thumb = (int) get_post_thumbnail_id( $pid );
+			if ( $thumb && 'thumb' === get_post_meta( $thumb, '_daff_auto', true ) ) { wp_delete_attachment( $thumb, true ); }
+			wp_delete_post( $pid, true );
+			$log['removed']++;
+		}
+	}
+	update_option( 'daff_feeds_log', $log, false );
+	delete_transient( 'daff_feeds_lock' );
+}
+
+/* ---------- the station's own posts lead the front page ---------- */
+add_action( 'transition_post_status', function ( $new, $old, $post ) {
+	if ( 'publish' !== $new || 'publish' === $old || 'post' !== $post->post_type ) { return; }
+	if ( get_post_meta( $post->ID, '_daff_auto', true ) ) { return; }
+	$u = get_user_by( 'id', $post->post_author );
+	if ( $u && 'newsdesk' === $u->user_login ) { return; }
+	$term = daff_feeds_term( 'top-stories', 'Top Stories' );
+	if ( $term ) { wp_set_post_categories( $post->ID, array( $term ), true ); }
+}, 20, 3 );
+
+/* Imported posts are pointers to other sites, so keep them out of search engines. */
+add_filter( 'wp_robots', function ( $robots ) {
+	if ( is_singular( 'post' ) && get_post_meta( get_queried_object_id(), '_daff_auto', true ) ) { $robots['noindex'] = true; $robots['follow'] = true; }
+	return $robots;
+} );
+
+/* ---------- settings page ---------- */
+add_action( 'admin_menu', function () {
+	add_options_page( 'Daff Feeds', 'Daff Feeds', 'manage_options', 'daff-feeds', 'daff_feeds_page' );
+} );
+function daff_feeds_page() {
+	if ( ! current_user_can( 'manage_options' ) ) { return; }
+	$msg = '';
+	if ( isset( $_POST['daff_feeds_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['daff_feeds_nonce'] ) ), 'daff_feeds_save' ) ) {
+		if ( isset( $_POST['daff_feeds_news'] ) ) { update_option( 'daff_feeds_news', sanitize_textarea_field( wp_unslash( $_POST['daff_feeds_news'] ) ), false ); }
+		if ( isset( $_POST['daff_feeds_channels'] ) ) { update_option( 'daff_feeds_channels', sanitize_textarea_field( wp_unslash( $_POST['daff_feeds_channels'] ) ), false ); }
+		$msg = 'Saved.';
+		if ( isset( $_POST['daff_feeds_run_now'] ) ) { delete_transient( 'daff_feeds_lock' ); daff_feeds_run(); $msg = 'Saved, and checked the sources just now.'; }
+	}
+	$log  = get_option( 'daff_feeds_log', array() );
+	$next = wp_next_scheduled( 'daff_feeds_run' );
+	echo '<div class="wrap"><h1>Daff Feeds</h1>';
+	if ( $msg ) { echo '<div class="notice notice-success"><p>' . esc_html( $msg ) . '</p></div>'; }
+	echo '<p>Headlines and new music videos arrive on their own every 2 hours. Each post shows a short summary and links to the source. Your own posts are added to <strong>Top Stories</strong> and lead the front page.</p>';
+	if ( $log ) {
+		echo '<p><strong>Last check:</strong> ' . esc_html( wp_date( 'j F Y, H:i', (int) $log['time'] ) ) . '. Added ' . (int) $log['added'] . ', removed ' . (int) $log['removed'] . ' old.';
+		if ( $next ) { echo ' <strong>Next:</strong> ' . esc_html( wp_date( 'j F Y, H:i', (int) $next ) ) . '.'; }
+		echo '</p><details><summary>What each source gave</summary><pre style="background:#fff;padding:10px;max-height:260px;overflow:auto">' . esc_html( wp_json_encode( array( 'news' => $log['news'], 'videos' => $log['videos'] ), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE ) ) . '</pre></details>';
+	}
+	echo '<form method="post">';
+	wp_nonce_field( 'daff_feeds_save', 'daff_feeds_nonce' );
+	echo '<h2>News sources</h2><p>One per line: <code>Name | feed address | all</code> or <code>filter</code>. Use <code>filter</code> for general news feeds, so only entertainment stories come in.</p>';
+	echo '<textarea name="daff_feeds_news" rows="12" class="large-text code">' . esc_textarea( (string) get_option( 'daff_feeds_news', '' ) ) . '</textarea>';
+	echo '<h2>Artist YouTube channels</h2><p>One per line: <code>Artist name | channel ID</code>. The channel ID starts with UC.</p>';
+	echo '<textarea name="daff_feeds_channels" rows="14" class="large-text code">' . esc_textarea( (string) get_option( 'daff_feeds_channels', '' ) ) . '</textarea>';
+	echo '<p><button class="button button-primary" type="submit">Save</button> <button class="button" type="submit" name="daff_feeds_run_now" value="1">Save and check sources now</button></p></form></div>';
+}
