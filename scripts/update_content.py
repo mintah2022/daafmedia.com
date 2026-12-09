@@ -326,8 +326,8 @@ def update_station(status):
 
 def main():
     status = {"updated": iso(NOW), "feeds": [], "channels": []}
-    update_news(status)
-    update_releases(status)
+    # News and releases now live on the blog at daffmedia.com, which imports them itself.
+    # This script only keeps the home page's "latest YouTube videos" row fresh.
     update_station(status)
     save("status.json", status)
     print(json.dumps(status, indent=1))

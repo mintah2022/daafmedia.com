@@ -36,12 +36,8 @@
   ],
   "shortcuts": [
     {
-      "name": "Entertainment news",
-      "url": "/news"
-    },
-    {
-      "name": "New releases",
-      "url": "/releases"
+      "name": "Get the app",
+      "url": "/app"
     }
   ]
 }

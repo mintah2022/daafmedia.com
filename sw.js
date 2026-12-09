@@ -1,6 +1,6 @@
 /* Daff Online Radio FM: app shell cache. The live stream and live data are never cached. */
-const CACHE = "daff-app-v5";
-const SHELL = ["/", "/news", "/releases", "/app", "/assets/getapp.js", "/assets/pages.css", "/assets/pages.js", "/assets/app.js",
+const CACHE = "daff-app-v6";
+const SHELL = ["/", "/app", "/assets/getapp.js", "/assets/pages.css", "/assets/app.js",
   "/assets/logo-mark.png", "/assets/icon-192.png", "/assets/icon-512.png", "/assets/daff.jpg"];
 
 self.addEventListener("install", e => {
