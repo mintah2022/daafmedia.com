@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Daff Feeds
  * Description: Brings in headlines from news sources and new videos from artists' YouTube channels as short posts that link back to the source. Manage sources under Settings, Daff Feeds.
- * Version: 1.4.0
+ * Version: 1.4.1
  * Author: Daff Media
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -428,6 +428,11 @@ add_action( 'wp_head', function () {
 		$src  = $logo ? wp_get_attachment_image_src( $logo, 'full' ) : false;
 		if ( $src ) { $image = $src[0]; $w = (int) $src[1]; $h = (int) $src[2]; }
 		elseif ( get_site_icon_url( 512 ) ) { $image = get_site_icon_url( 512 ); $w = 512; $h = 512; }
+	}
+	if ( is_front_page() ) {
+		$title = $site . ( get_bloginfo( 'description' ) ? ' | ' . get_bloginfo( 'description' ) : '' );
+		$desc  = 'Music, showbiz, sport and news from Ghana and beyond.';
+		$url   = home_url( '/' ); $type = 'website';
 	}
 	$desc = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) $desc ) ) );
 	echo "\n<!-- Daff Feeds: link preview -->\n";
