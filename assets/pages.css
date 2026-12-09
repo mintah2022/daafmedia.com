@@ -118,3 +118,17 @@ a.cover { text-decoration: none; }
 .send-social a { color: var(--maroon); font-weight: 600; }
 .rules { margin: 18px 0 0; padding: 14px 0 0 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 .rules li { margin-bottom: 4px; }
+
+/* Get the app */
+.getapp { display: grid; gap: 20px; max-width: 720px; }
+.app-card { background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 12px; padding: 24px; }
+.app-card.plain { border-top-width: 1px; }
+.app-card[hidden] { display: none; }
+.app-card h2 { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; margin: 0 0 8px; color: var(--maroon); }
+.app-card p { margin: 0 0 14px; }
+.app-card p:last-child { margin-bottom: 0; }
+.steps { margin: 0 0 14px; padding-left: 22px; }
+.steps li { margin-bottom: 8px; }
+.btn.big { font-size: 18px; padding: 15px 28px; }
+a.btn { display: inline-block; text-decoration: none; }
+.note { background: var(--paper); border-left: 4px solid var(--maroon); padding: 10px 14px; border-radius: 6px; }

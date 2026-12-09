@@ -7,7 +7,11 @@
   if (standalone) return;
   var dismissed = false;
   try { dismissed = localStorage.getItem("daff-install-dismissed") === "1"; } catch (e) {}
-  if (dismissed) return;
+  if (dismissed && !(document.body && document.body.hasAttribute("data-app-page"))) {
+    // Still remember the prompt so the Get the app page can use it later in this visit.
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); window.daffInstallPrompt = e; window.dispatchEvent(new Event("daff-install-ready")); });
+    return;
+  }
 
   function bar(text, buttonLabel, onButton) {
     var el = document.createElement("div");
@@ -31,9 +35,13 @@
     document.body.appendChild(el);
   }
 
+  var appPage = document.body && document.body.hasAttribute("data-app-page");
   // Android and desktop Chrome/Edge: the browser hands us an install prompt.
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
+    window.daffInstallPrompt = e;
+    window.dispatchEvent(new Event("daff-install-ready"));
+    if (appPage) return;
     bar("Get Daff Online Radio FM as an app on this phone.", "Install", function (el) {
       el.remove(); e.prompt();
     });
@@ -42,7 +50,7 @@
   // iPhone and iPad: no prompt exists, so show the two taps needed.
   var ua = navigator.userAgent;
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  if (ios) {
+  if (ios && !(document.body && document.body.hasAttribute("data-app-page"))) {
     window.addEventListener("load", function () {
       setTimeout(function () { bar("Add this radio to your Home Screen: tap Share, then \"Add to Home Screen\".", "", null); }, 2500);
     });

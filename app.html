@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get the app | Daff Online Radio FM</title>
+<meta name="description" content="Install the Daff Online Radio FM app on your phone straight from this page. No app store needed.">
+<meta name="theme-color" content="#790627">
+<link rel="icon" type="image/png" href="assets/icon-180.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Daff Radio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pages.css">
+</head>
+<body data-app-page="1">
+<header class="mast">
+  <div class="wrap top">
+    <a class="brand-lock" href="./">
+      <img src="assets/logo-mark.png" alt="Daff Multimedia logo" width="400" height="210">
+      <div class="brand" id="brand">Daff Online Radio FM</div>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="./">Listen</a>
+      <a href="news">Entertainment news</a>
+      <a href="releases">New releases</a>
+      <a href="opinion">Opinion</a>
+      <a href="https://daffmedia.com/">Blog and news</a>
+      <a href="app" aria-current="page">Get the app</a>
+    </nav>
+    <a class="listen" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Listen live</a>
+  </div>
+</header>
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Get the app</h1>
+      <p>Put Daff Online Radio FM on your phone straight from this page. Free, small, and no app store needed.</p>
+    </div>
+  </section>
+  <section class="wrap content getapp">
+    <div class="app-card" id="cardInstalled" hidden>
+      <h2>You are already in the app</h2>
+      <p>Daff Online Radio FM is installed on this device. Look for the Daff icon on your home screen.</p>
+      <a class="btn primary" href="./">Listen live</a>
+    </div>
+
+    <div class="app-card" id="cardInstall" hidden>
+      <h2>Install on this device</h2>
+      <p>One tap and the Daff icon lands on your home screen.</p>
+      <button class="btn primary big" id="installBtn" type="button">Install the app</button>
+      <p class="form-msg" id="installMsg" role="status"></p>
+    </div>
+
+    <div class="app-card" id="cardIos" hidden>
+      <h2>iPhone and iPad</h2>
+      <p>Apple does not allow a download button, so it takes three taps in <strong>Safari</strong>:</p>
+      <ol class="steps">
+        <li>Tap the <strong>Share</strong> button, the square with an arrow pointing up.</li>
+        <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+        <li>Tap <strong>Add</strong>.</li>
+      </ol>
+      <p class="note" id="iosNotSafari" hidden>You are not in Safari right now. Open <strong>radio.daffmedia.com/app</strong> in Safari first.</p>
+    </div>
+
+    <div class="app-card" id="cardAndroid" hidden>
+      <h2>Android</h2>
+      <ol class="steps">
+        <li>Open this page in <strong>Chrome</strong>.</li>
+        <li>Tap the <strong>three dots</strong> at the top right.</li>
+        <li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>, then <strong>Install</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="app-card" id="cardDesktop" hidden>
+      <h2>On a computer</h2>
+      <p>In Chrome or Edge, click the small install icon at the right end of the address bar, then <strong>Install</strong>.</p>
+      <p>To put it on your phone, open <strong>radio.daffmedia.com/app</strong> on the phone.</p>
+    </div>
+
+    <div class="app-card plain">
+      <h2>What you get</h2>
+      <ul class="steps">
+        <li>The live radio, one tap from your home screen</li>
+        <li>Play and pause from the lock screen and your headset</li>
+        <li>A data-saver stream for slow connections</li>
+        <li>Entertainment news, new releases and the opinion page</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">Daff Online Radio FM. The rhythm of your life.</div>
+</footer>
+<script src="assets/app.js"></script>
+<script src="assets/getapp.js"></script>
+</body>
+</html>
