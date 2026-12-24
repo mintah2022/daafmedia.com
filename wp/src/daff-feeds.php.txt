@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Daff Feeds
  * Description: Brings in headlines from news sources and new videos from artists' YouTube channels as short posts that link back to the source. Manage sources under Settings, Daff Feeds.
- * Version: 1.5.0
+ * Version: 1.6.0
  * Author: Daff Media
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -410,7 +410,7 @@ function daff_feeds_story_image( $id ) {
 	$src = get_post_meta( $id, '_daff_source_url', true );
 	$img = '';
 	if ( $src && wp_http_validate_url( $src ) ) {
-		$r = wp_remote_get( $src, array( 'timeout' => 6, 'redirection' => 3, 'limit_response_size' => 400000,
+		$r = wp_remote_get( $src, array( 'timeout' => 5, 'redirection' => 3, 'limit_response_size' => 400000,
 			'user-agent' => 'Mozilla/5.0 (compatible; DaffMediaFeeds/1.0; +' . home_url() . ')' ) );
 		if ( ! is_wp_error( $r ) && 200 === (int) wp_remote_retrieve_response_code( $r ) ) {
 			$html = (string) wp_remote_retrieve_body( $r );
@@ -426,6 +426,49 @@ function daff_feeds_story_image( $id ) {
 	update_post_meta( $id, '_daff_img', $img ? esc_url_raw( $img ) : 'none' );
 	return $img;
 }
+
+/* ---------- imported stories show the story's own picture on the site (loaded from the source, never the Daff card) ---------- */
+function daff_feeds_remote( $post ) {
+	$post = get_post( $post );
+	if ( ! $post || 'news' !== get_post_meta( $post->ID, '_daff_auto', true ) ) { return null; }
+	$img = get_post_meta( $post->ID, '_daff_img', true );
+	return ( $img && 'none' !== $img ) ? $img : '';
+}
+add_filter( 'has_post_thumbnail', function ( $has, $post = null ) {
+	if ( is_admin() ) { return $has; }
+	$r = daff_feeds_remote( $post );
+	return null === $r ? $has : '' !== $r;
+}, 10, 2 );
+add_filter( 'post_thumbnail_html', function ( $html, $post_id = 0, $thumb_id = 0, $size = 'post-thumbnail', $attr = '' ) {
+	if ( is_admin() ) { return $html; }
+	$r = daff_feeds_remote( $post_id );
+	if ( null === $r ) { return $html; }
+	if ( '' === $r ) { return ''; }
+	$w = 800; $h = 445;
+	if ( is_array( $size ) && ! empty( $size[0] ) && ! empty( $size[1] ) ) { $w = (int) $size[0]; $h = (int) $size[1]; }
+	elseif ( is_string( $size ) ) {
+		$all = wp_get_registered_image_subsizes();
+		if ( isset( $all[ $size ] ) && ! empty( $all[ $size ]['width'] ) && ! empty( $all[ $size ]['height'] ) && $all[ $size ]['height'] < 5000 ) { $w = (int) $all[ $size ]['width']; $h = (int) $all[ $size ]['height']; }
+	}
+	$name = is_string( $size ) ? sanitize_html_class( $size ) : 'custom';
+	return '<img src="' . esc_url( $r ) . '" alt="' . esc_attr( wp_strip_all_tags( get_the_title( $post_id ) ) ) . '" width="' . $w . '" height="' . $h . '" loading="lazy" decoding="async" referrerpolicy="no-referrer"'
+		. ' class="attachment-' . $name . ' size-' . $name . ' wp-post-image daff-remote" style="width:100%;height:auto;aspect-ratio:' . $w . '/' . $h . ';object-fit:cover" onerror="this.style.display=\'none\'">';
+}, 10, 5 );
+
+/* Find pictures for stories that do not have one recorded yet, newest first, a few at a time. */
+add_filter( 'cron_schedules', function ( $s ) { $s['daff_five_min'] = array( 'interval' => 300, 'display' => 'Every 5 minutes (Daff Feeds pictures)' ); return $s; } );
+add_action( 'init', function () { if ( ! wp_next_scheduled( 'daff_feeds_pics' ) ) { wp_schedule_event( time() + 20, 'daff_five_min', 'daff_feeds_pics' ); } } );
+register_deactivation_hook( __FILE__, function () { wp_clear_scheduled_hook( 'daff_feeds_pics' ); } );
+add_action( 'daff_feeds_pics', function () {
+	if ( get_transient( 'daff_feeds_pics_lock' ) ) { return; }
+	set_transient( 'daff_feeds_pics_lock', 1, 4 * MINUTE_IN_SECONDS );
+	if ( function_exists( 'set_time_limit' ) ) { @set_time_limit( 120 ); }
+	$ids = get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'fields' => 'ids', 'posts_per_page' => 60, 'no_found_rows' => true, 'orderby' => 'date', 'order' => 'DESC',
+		'meta_query' => array( array( 'key' => '_daff_auto', 'value' => 'news' ), array( 'key' => '_daff_img', 'compare' => 'NOT EXISTS' ) ) ) );
+	$start = time();
+	foreach ( $ids as $id ) { daff_feeds_story_image( $id ); if ( time() - $start > 75 ) { break; } }
+	delete_transient( 'daff_feeds_pics_lock' );
+} );
 
 /* ---------- link previews: show the post's own picture when a link is shared ---------- */
 add_action( 'wp_head', function () {
@@ -443,7 +486,7 @@ add_action( 'wp_head', function () {
 			$image = daff_feeds_story_image( $id );
 			if ( '' !== $image ) { $w = 1200; $h = 0; }
 		}
-		if ( '' === $image && $thumb ) {
+		elseif ( $thumb ) {
 			$src = wp_get_attachment_image_src( $thumb, 'large' );
 			if ( $src ) { $image = $src[0]; $w = (int) $src[1]; $h = (int) $src[2]; }
 		}
@@ -453,7 +496,7 @@ add_action( 'wp_head', function () {
 		$url   = home_url( add_query_arg( array(), $GLOBALS['wp']->request ? '/' . $GLOBALS['wp']->request . '/' : '/' ) );
 		$type  = 'website';
 	}
-	if ( '' === $image ) {
+	if ( '' === $image && ! is_singular( 'post' ) ) { // never the logo for an article
 		$logo = get_theme_mod( 'custom_logo' );
 		$src  = $logo ? wp_get_attachment_image_src( $logo, 'full' ) : false;
 		if ( $src ) { $image = $src[0]; $w = (int) $src[1]; $h = (int) $src[2]; }
