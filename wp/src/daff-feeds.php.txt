@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Daff Feeds
  * Description: Brings in headlines from news sources and new videos from artists' YouTube channels as short posts that link back to the source. Manage sources under Settings, Daff Feeds.
- * Version: 1.6.0
+ * Version: 1.6.1
  * Author: Daff Media
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
@@ -182,6 +182,10 @@ function daff_feeds_get( $url ) {
 }
 function daff_feeds_clean( $html ) {
 	$t = html_entity_decode( wp_strip_all_tags( (string) $html, true ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	if ( preg_match( '/â€|Ã[\x{80}-\x{BF}]|â\x{80}/u', (string) $t ) ) { // text that was decoded twice by the source feed
+		$fix = @mb_convert_encoding( $t, 'Windows-1252', 'UTF-8' );
+		if ( $fix && mb_check_encoding( $fix, 'UTF-8' ) ) { $t = $fix; }
+	}
 	$t = preg_replace( '/\s+/u', ' ', $t );
 	$t = preg_replace( '/\s*(The post .* appeared first on .*|Read more.*|\[&?#?8230;?\]|\[…\]|\[\.\.\.\])\s*$/iu', '', $t );
 	return trim( (string) $t );
@@ -452,7 +456,7 @@ add_filter( 'post_thumbnail_html', function ( $html, $post_id = 0, $thumb_id = 0
 	}
 	$name = is_string( $size ) ? sanitize_html_class( $size ) : 'custom';
 	return '<img src="' . esc_url( $r ) . '" alt="' . esc_attr( wp_strip_all_tags( get_the_title( $post_id ) ) ) . '" width="' . $w . '" height="' . $h . '" loading="lazy" decoding="async" referrerpolicy="no-referrer"'
-		. ' class="attachment-' . $name . ' size-' . $name . ' wp-post-image daff-remote" style="width:100%;height:auto;aspect-ratio:' . $w . '/' . $h . ';object-fit:cover" onerror="this.style.display=\'none\'">';
+		. ' class="attachment-' . $name . ' size-' . $name . ' wp-post-image daff-remote" style="width:100%;' . ( $w <= 300 ? 'max-width:' . $w . 'px;' : '' ) . 'height:auto;aspect-ratio:' . $w . '/' . $h . ';object-fit:cover" onerror="this.style.display=\'none\'">';
 }, 10, 5 );
 
 /* Find pictures for stories that do not have one recorded yet, newest first, a few at a time. */
